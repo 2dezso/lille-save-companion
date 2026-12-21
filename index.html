@@ -15,7 +15,7 @@ header{display:flex;align-items:center;gap:22px}
 h1{font-size:68px;line-height:1;text-transform:uppercase;font-weight:700;letter-spacing:.5px}
 .sub{font-size:11px;letter-spacing:2px;color:var(--dim);text-transform:uppercase;margin-top:6px}
 nav{display:flex;flex-wrap:wrap;margin-top:28px;background:#070d1d;border-bottom:1px solid var(--line);border-top:1px solid var(--line)}
-nav a{padding:20px 30px;text-transform:uppercase;font-size:19px;font-weight:600;color:var(--text);text-decoration:none;letter-spacing:.3px}
+nav a{padding:20px 22px;text-transform:uppercase;font-size:19px;font-weight:600;color:var(--text);text-decoration:none;letter-spacing:.3px}
 nav a.on{background:var(--gold);color:#14182b}
 nav a.off{color:#5d6a90;cursor:default}
 .bar{display:flex;align-items:center;gap:12px;margin:42px 0 16px}
@@ -94,6 +94,12 @@ body.lock{overflow:hidden}
 .c-full{margin-top:auto;color:var(--gold);text-decoration:none;font-size:12px}
 .c-m{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding-top:22px}
 .c-r{padding-top:22px}.c-p{margin-top:12px}.c-p .pitch{max-width:100%}
+.tacmeta{color:var(--dim);margin:6px 0 14px}.tacmeta b{color:var(--gold);font:700 28px "Bahnschrift SemiCondensed","Arial Narrow",sans-serif;margin-right:8px}
+.tpitch{position:relative;width:100%;max-width:1040px;margin:0 auto;aspect-ratio:100/54;background:repeating-linear-gradient(90deg,#1d4a34 0 10%,#1a432f 10% 20%);border:1px solid #5b8a73}
+.tpitch>svg{position:absolute;inset:0;width:100%;height:100%}
+.chip2{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;text-align:center;min-width:64px;padding:5px 7px;background:rgba(10,18,38,.88);border:1px solid #44598c;border-radius:6px;color:var(--text);text-decoration:none;line-height:1.15}
+a.chip2:hover{border-color:var(--gold);background:#16254a}
+.chip2 i{font-style:normal;font-size:10px;color:var(--gold);font-weight:700}.chip2 b{font-size:13px}.chip2 span{font-size:10px;color:var(--dim)}
 @media(max-width:900px){.hero,.cols{grid-template-columns:1fr}.cv{border:0;padding:0 20px}h1{font-size:44px}.bar{flex-wrap:wrap}.bar h2{font-size:40px}.posrow,.top{flex-wrap:wrap}}
 @media(max-width:700px){
  .wrap{padding:20px 12px 40px}
@@ -117,6 +123,7 @@ body.lock{overflow:hidden}
  .ar{padding:12px 4px;font-size:16px}.ar b{font-size:18px}
  .seasons .ph{flex-wrap:wrap;gap:10px}
  .seasons table{min-width:640px}
+ .chip2{min-width:0;padding:3px 4px}.chip2 b{font-size:10px}.chip2 span{display:none}.chip2 i{font-size:8px}
 }
 </style>
 </head>
@@ -275,7 +282,7 @@ function cardHTML(p){
   const rows=[['Apps',apps],['Minutes',mins.toLocaleString('en-GB')],['Goals',sum('goals')],['Assists',sum('assists')],['Avg rating',avg(p)==null?'—':avg(p).toFixed(2)],['xG',f1(ss.some(x=>x.xg!=null)?sum('xg'):null)],['xA',f1(ss.some(x=>x.xa!=null)?sum('xa'):null)],['Shots',sum('shots')],['Pass %',wavg('passpct')==null?'—':Math.round(wavg('passpct'))+'%'],['Key passes',sum('keypasses')],['Tackles',sum('tackles')],['Interceptions',sum('ints')],['Cards (Y/R)',sum('yc')+' / '+sum('rc')],...(gk?[['Clean sheets',sum('cs')]]:[])];
   const foot=v=>v>=19?'Very strong':v>=15?'Strong':v>=10?'Fairly strong':'Weak';
   const initials=p.name.split(' ').map(w=>w[0]).slice(0,2).join('');
-  return `<div class="cardin" id="cardin"><a class="cx" href="#squad" aria-label="Close">✕</a>
+  return `<div class="cardin" id="cardin"><a class="cx" href="${ui.list||'#squad'}" aria-label="Close">✕</a>
   <div class="c-l"><div class="c-av">${esc(initials)}</div><div class="c-name">${esc(p.name)}</div>
    <div class="c-sub">${esc(p.natpos.join('/'))} · ${p.age} yrs${NATIONS[p.nat]?' · '+esc(NATIONS[p.nat]):''}</div>
    <div class="c-st">Ability ${stars(p.ca,MAX_CA)}</div><div class="c-st">Potential ${stars(p.pa,MAX_CA)}</div>
@@ -300,17 +307,47 @@ function syncCard(){
   root.innerHTML=cardHTML(p);document.body.classList.add('lock');fitCard();
 }
 addEventListener('resize',fitCard);addEventListener('orientationchange',()=>setTimeout(fitCard,200));
-addEventListener('keydown',e=>{if(e.key==='Escape'&&location.hash.startsWith('#card/'))location.hash='#squad'});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&location.hash.startsWith('#card/'))location.hash=ui.list||'#squad'});
 
-const NAV=[['Overview'],['Squad','#squad'],['Competitions'],['Tactics'],['Manager','#manager'],['Transfers'],['Records'],['History']];
+/* ---------- Tactics: most-used XI ---------- */
+const PX={goalkeeper:6,sweeper:14,defender_left:24,defender_centre:24,defender_right:24,wing_back_left:34,wing_back_right:34,defensive_midfielder:40,midfielder_left:56,midfielder_centre:56,midfielder_right:56,attacking_midfielder_left:75,attacking_midfielder_centre:75,attacking_midfielder_right:75,striker_centre:91};
+const PY=p=>/_left$/.test(p)?(/wing_back/.test(p)?10:14):/_right$/.test(p)?(/wing_back/.test(p)?90:86):50;
+const PSHORT={goalkeeper:'GK',sweeper:'SW',defender_left:'DL',defender_centre:'DC',defender_right:'DR',wing_back_left:'WBL',wing_back_right:'WBR',defensive_midfielder:'DM',midfielder_left:'ML',midfielder_centre:'MC',midfielder_right:'MR',attacking_midfielder_left:'AML',attacking_midfielder_centre:'AMC',attacking_midfielder_right:'AMR',striker_centre:'ST'};
+function shape(xi){
+  const n=f=>xi.filter(x=>f.test(x.pos)).length;
+  return [n(/^(defender|wing_back|sweeper)/),n(/^(defensive_midfielder|midfielder)/),n(/^(attacking|striker)/)].join('-');
+}
+function tacticsPage(){
+  const yrs=Object.keys(TACTICS).map(Number).sort((a,b)=>b-a);
+  if(!yrs.length)return '<div class="bar"><h2 class="cond">Tactics</h2></div><p class="note">No match data in the save yet.</p>';
+  const y=TACTICS[ui.season]?ui.season:yrs[0],T=TACTICS[y];
+  // spread players that share a position (e.g. two centre-backs) across the pitch
+  const groups={};T.xi.forEach(x=>(groups[x.pos]=groups[x.pos]||[]).push(x));
+  const chips=T.xi.map(x=>{
+    const g=groups[x.pos],i=g.indexOf(x),k=g.length;
+    const top=PY(x.pos)===50&&k>1?50+(i-(k-1)/2)*30:PY(x.pos)+(k>1?(i-(k-1)/2)*18:0);
+    const known=PLAYERS.some(p=>p.id===x.uid),last=x.name.split(' ').slice(-1)[0];
+    return `<${known?`a href="#card/${x.uid}"`:'div'} class="chip2" style="left:${PX[x.pos]??50}%;top:${top}%"><i>${PSHORT[x.pos]||''}</i><b>${esc(last)}</b><span>${x.starts} starts</span></${known?'a':'div'}>`;
+  }).join('');
+  const select=`<select id="season">${yrs.map(v=>`<option value="${v}" ${v===y?'selected':''}>${label(v)}${v===LAST?' · now':''}</option>`).join('')}</select>`;
+  return `<div class="bar"><h2 class="cond">Tactics</h2>${select}</div>
+  <div class="tacmeta"><b>${shape(T.xi)}</b> most used shape · ${T.sameShape} of ${T.matches} matches</div>
+  <div class="tpitch"><svg viewBox="0 0 100 62" preserveAspectRatio="none" fill="none" stroke="#5b8a73" stroke-width=".3"><line x1="50" y1="0" x2="50" y2="62"/><circle cx="50" cy="31" r="7"/><rect x="0" y="14" width="14" height="34"/><rect x="86" y="14" width="14" height="34"/><rect x="0" y="23" width="5" height="16"/><rect x="95" y="23" width="5" height="16"/></svg>${chips}</div>
+  <p class="note">The XI most often picked in ${label(y)}: the player who has started most at each position, from the ${T.matches} matches where the full eleven are recorded. Tap a player for their card.</p>`;
+}
+
+const NAV=[['Overview'],['Squad','#squad'],['Competitions'],['Tactics','#tactics'],['Manager','#manager'],['Transfers'],['Records'],['History']];
 function renderNav(route){document.getElementById('nav').innerHTML=NAV.map(([n,h])=>h?`<a href="${h}" class="${route===n.toLowerCase()?'on':''}">${n}</a>`:`<a class="off">${n}</a>`).join('')+'<a href="classic.html" style="margin-left:auto;color:#98a3c2;font-size:15px">Classic view</a>'}
 function render(){
   const m=location.hash.match(/^#player\/(\d+)/),p=m&&PLAYERS.find(x=>x.id==m[1]);
-  const mgr=location.hash==='#manager',card=location.hash.startsWith('#card/');
-  renderNav(mgr?'manager':'squad');syncCard();
-  document.getElementById('app').innerHTML=mgr?managerPage():p?playerPage(p):squadPage();
-  document.title=(mgr?'Manager':p?p.name:'Our squad')+' · Lille OSC';
-  if(!p&&!mgr&&ui.focus){const q=document.getElementById('q');q.focus();q.setSelectionRange(q.value.length,q.value.length)}
+  const h=location.hash,card=h.startsWith('#card/');
+  if(h==='#tactics'||h==='#manager'||h==='#squad'||h==='')ui.list=h||'#squad';
+  const route=card?(ui.list||'#squad'):h;
+  const mgr=route==='#manager',tac=route==='#tactics';
+  renderNav(mgr?'manager':tac?'tactics':'squad');syncCard();
+  document.getElementById('app').innerHTML=mgr?managerPage():tac?tacticsPage():p?playerPage(p):squadPage();
+  document.title=(mgr?'Manager':tac?'Tactics':p?p.name:'Our squad')+' · Lille OSC';
+  if(!p&&!mgr&&!tac&&ui.focus){const q=document.getElementById('q');q.focus();q.setSelectionRange(q.value.length,q.value.length)}
 }
 document.addEventListener('click',e=>{
   const ab=e.target.closest('button[data-ag]');
