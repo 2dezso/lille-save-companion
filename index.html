@@ -162,10 +162,9 @@ const cols=[['no','No.','mh'],['name','Player'],['pos','Pos'],['age','Age','mh']
 const MH=new Set(['no','pa','mins','assists']);
 function squadPage(){
   const q=ui.q.toLowerCase();
-  const rows=PLAYERS.filter(p=>(ui.team==='all'||p.team==+ui.team)&&(ui.grp==='all'||grp(p)===ui.grp)&&(!q||p.name.toLowerCase().includes(q)))
+  const rows=PLAYERS.filter(p=>p.team===0&&(ui.grp==='all'||grp(p)===ui.grp)&&(!q||p.name.toLowerCase().includes(q)))
     .sort((a,b)=>{const x=val(a,ui.key),y=val(b,ui.key);return ((x>y)-(x<y))*ui.dir||a.name.localeCompare(b.name)});
   return `<div class="bar"><h2 class="cond">Our squad</h2><input id="q" placeholder="Find a player…" value="${esc(ui.q)}">
-  <select id="team"><option value="all">All squads</option>${Object.entries(TEAMS).map(([k,t])=>`<option value="${k}" ${ui.team==k?'selected':''}>${t}</option>`).join('')}</select>
   <select id="grp"><option value="all">All positions</option>${GROUPS.map(g=>`<option ${ui.grp===g?'selected':''}>${g}</option>`).join('')}</select>${seasonSelect()}</div>
   <div class="tw"><table><thead><tr>${cols.map(([k,t,h])=>`<th data-k="${k}" class="${h||''} ${ui.key===k?'s '+(ui.dir<0?'d':''):''}">${t}</th>`).join('')}</tr></thead><tbody>
   ${rows.map(p=>`<tr data-id="${p.id}"><td class="n mh">—</td><td class="name">${esc(p.name)}</td><td class="pos">${esc(p.pos.join('/'))}</td><td class="mh">${p.age}</td>
