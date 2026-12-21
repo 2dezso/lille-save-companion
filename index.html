@@ -122,6 +122,10 @@ i.rW{background:#1f5a39;color:#6fe08f}i.rD{background:#4d4520;color:#f2d14b}i.rL
 .pbtn{background:#1c1a17;color:#efe8d6;border:0;padding:8px 14px;font:600 13px "Segoe UI";cursor:pointer}
 .ovg{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:26px}.ovc h3{font:700 20px "Bahnschrift SemiCondensed",sans-serif;color:var(--gold);text-transform:uppercase;margin-bottom:8px}
 .ovc .mrow{grid-template-columns:54px 1fr 1fr 40px 44px}
+.ph{background-size:cover;background-position:center 20%;background-repeat:no-repeat}
+.face div.ph{width:130px;height:150px;border-radius:60px 60px 0 0}
+.c-av.ph{border:2px solid #44598c}
+.av{display:inline-block;width:26px;height:26px;border-radius:50%;background-size:cover;background-position:center 18%;vertical-align:middle;margin-right:8px;border:1px solid #44598c}
 @media(max-width:900px){.hero,.cols{grid-template-columns:1fr}.cv{border:0;padding:0 20px}h1{font-size:44px}.bar{flex-wrap:wrap}.bar h2{font-size:40px}.posrow,.top{flex-wrap:wrap}}
 @media(max-width:700px){
  .wrap{padding:20px 12px 40px}
@@ -161,6 +165,8 @@ i.rW{background:#1f5a39;color:#6fe08f}i.rD{background:#4d4520;color:#f2d14b}i.rL
 </div>
 <script src="data.js"></script>
 <script src="honours.js"></script>
+<script src="numbers.js"></script>
+<script src="faces.js"></script>
 <script>
 const MAX_CA=Math.max(...SQUAD.map(p=>p.ca),1),LAST=Math.max(...Object.keys(DATA).map(Number));
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -172,6 +178,9 @@ const GROUPS=['GK','D','WB','DM','M','AM','ST'];
 const grp=p=>GROUPS[POSG[p.pos[0]]??4];
 const stars=(v,max)=>{const s=Math.round(v/max*5*2)/2;return `<span class="stars">${[1,2,3,4,5].map(i=>`<i class="${s>=i?'f':s>=i-.5?'h':''}">★</i>`).join('')}</span>`};
 const f1=v=>v==null?'—':(+v).toFixed(1);
+const hasFace=id=>(window.FACES||[]).includes(id);
+const faceStyle=id=>hasFace(id)?`background-image:url(faces/${id}.jpg)`:'';
+const numOf=id=>(window.NUMBERS||{})[id];
 const money=n=>n==null?'—':n.toLocaleString('en-GB');
 const niceDate=d=>d?new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'—';
 const STATUS={star_player:'Star player',important_player:'Important player',regular_starter:'Regular starter',squad_player:'Squad player',fringe_player:'Fringe player',impact_sub:'Impact sub',youngster:'Youngster',breakthrough_prospect:'Breakthrough prospect',future_prospect:'Future prospect',b_team_regular:'B team regular',cup_goalkeeper:'Cup goalkeeper'};
@@ -193,7 +202,7 @@ function squadPage(){
   return `<div class="bar"><h2 class="cond">Our squad</h2><input id="q" placeholder="Find a player…" value="${esc(ui.q)}">
   <select id="grp"><option value="all">All positions</option>${GROUPS.map(g=>`<option ${ui.grp===g?'selected':''}>${g}</option>`).join('')}</select>${seasonSelect()}</div>
   <div class="tw"><table><thead><tr>${cols.map(([k,t,h])=>`<th data-k="${k}" class="${h||''} ${ui.key===k?'s '+(ui.dir<0?'d':''):''}">${t}</th>`).join('')}</tr></thead><tbody>
-  ${rows.map(p=>`<tr data-id="${p.id}"><td class="n mh">—</td><td class="name">${esc(p.name)}</td><td class="pos">${esc(p.pos.join('/'))}</td><td class="mh">${p.age}</td>
+  ${rows.map(p=>`<tr data-id="${p.id}"><td class="n mh">${numOf(p.id)||'—'}</td><td class="name">${hasFace(p.id)?`<span class="av" style="${faceStyle(p.id)}"></span>`:''}${esc(p.name)}</td><td class="pos">${esc(p.pos.join('/'))}</td><td class="mh">${p.age}</td>
   <td>${stars(p.ca,MAX_CA)}</td><td class="mh">${stars(p.pa,MAX_CA)}</td><td>${tot(p,'apps')}</td><td class="mh">${tot(p,'mins').toLocaleString('en-GB')}</td><td>${tot(p,'goals')}</td><td class="mh">${tot(p,'assists')}</td>
   ${(r=>`<td class="${r>=7?'good':''}">${r==null?'—':r.toFixed(2)}</td>`)(avg(p))}</tr>`).join('')}</tbody></table></div>
   ${rows.length?'':'<div class="empty">No players match.</div>'}
@@ -230,8 +239,8 @@ function playerPage(p){
   const rows=p.seasons.filter(s=>s.year===ui.season).map(s=>`<tr><td>${label(s.year)}</td><td>${nice(s.kind)}</td><td>${s.apps}</td><td>${(s.mins||0).toLocaleString('en-GB')}</td><td>${s.goals}</td><td>${s.assists}</td><td>${s.motm||0}</td><td>${f1(s.xg)}</td><td>${f1(s.xa)}</td><td>${s.shots??'—'}</td><td>${s.passpct==null?'—':Math.round(s.passpct)+'%'}</td><td>${s.keypasses??'—'}</td><td>${s.tackles??'—'}</td><td>${s.ints??'—'}</td><td>${s.yc??0}/${s.rc??0}</td>${gk?`<td>${s.cs??'—'}</td>`:''}<td>${s.rating==null?'—':s.rating.toFixed(2)}</td></tr>`).join('');
   const initials=p.name.split(' ').map(w=>w[0]).slice(0,2).join('');
   return `<p style="margin-top:34px"><a class="back" href="#squad">← Our squad</a></p>
-  <section class="hero"><div class="face"><div>${esc(initials)}</div></div>
-  <div><div class="kick">${esc(TEAMS[p.team]||'')} · ${esc(p.natpos.join('/'))} · Lille OSC</div><h2 class="cond">${esc(p.name)}</h2>
+  <section class="hero"><div class="face"><div class="${hasFace(p.id)?'ph':''}" style="${faceStyle(p.id)}">${hasFace(p.id)?'':esc(initials)}</div></div>
+  <div><div class="kick">${numOf(p.id)?'No. '+numOf(p.id)+' · ':''}${esc(TEAMS[p.team]||'')} · ${esc(p.natpos.join('/'))} · Lille OSC</div><h2 class="cond">${esc(p.name)}</h2>
   <div class="meta">${NATIONS[p.nat]?esc(NATIONS[p.nat])+' · ':''}${p.age} years${p.status?' · '+esc(STATUS[p.status]||''):''}</div>
   ${p.loan||p.joined?`<div class="chip">${p.loan?'On loan from '+esc(p.loan):'Joined '+niceDate(p.joined)}</div>`:'<div style="height:12px"></div>'}
   <div class="ab"><span>Ability ${stars(p.ca,MAX_CA)}</span><span>Potential ${stars(p.pa,MAX_CA)}</span></div></div>
@@ -308,8 +317,8 @@ function cardHTML(p){
   const foot=v=>v>=19?'Very strong':v>=15?'Strong':v>=10?'Fairly strong':'Weak';
   const initials=p.name.split(' ').map(w=>w[0]).slice(0,2).join('');
   return `<div class="cardin" id="cardin"><a class="cx" href="${ui.list||'#overview'}" aria-label="Close">✕</a>
-  <div class="c-l"><div class="c-av">${esc(initials)}</div><div class="c-name">${esc(p.name)}</div>
-   <div class="c-sub">${esc(p.natpos.join('/'))} · ${p.age} yrs${NATIONS[p.nat]?' · '+esc(NATIONS[p.nat]):''}</div>
+  <div class="c-l"><div class="c-av ${hasFace(p.id)?'ph':''}" style="${faceStyle(p.id)}">${hasFace(p.id)?'':esc(initials)}</div><div class="c-name">${esc(p.name)}</div>
+   <div class="c-sub">${numOf(p.id)?'#'+numOf(p.id)+' · ':''}${esc(p.natpos.join('/'))} · ${p.age} yrs${NATIONS[p.nat]?' · '+esc(NATIONS[p.nat]):''}</div>
    <div class="c-st">Ability ${stars(p.ca,MAX_CA)}</div><div class="c-st">Potential ${stars(p.pa,MAX_CA)}</div>
    <dl><div><dt>Wage</dt><dd>${money(p.wage)}</dd></div><div><dt>Value</dt><dd>${money(p.value)}</dd></div><div><dt>Contract</dt><dd>${niceDate(p.until)}</dd></div><div><dt>Role</dt><dd>${esc(STATUS[p.status]||'—')}</dd></div>
    <div><dt>Height</dt><dd>${p.height} cm</dd></div><div><dt>Left</dt><dd>${foot(p.feet[0])}</dd></div><div><dt>Right</dt><dd>${foot(p.feet[1])}</dd></div></dl>
