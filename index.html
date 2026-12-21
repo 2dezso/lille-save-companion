@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Our squad · Lille OSC</title>
+<style>
+:root{--bg:#0a1226;--panel:#111c38;--row:#15213f;--row2:#122039;--line:#22305a;--text:#eef1f8;--dim:#98a3c2;--gold:#f2d14b;--red:#c8102e;--green:#6fe08f;--bad:#f0907a}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font:15px/1.4 "Segoe UI",system-ui,sans-serif}
+.cond,h1,h2,h3,nav a,th{font-family:"Bahnschrift SemiCondensed","Bahnschrift","Arial Narrow",sans-serif}
+.wrap{max-width:1260px;margin:0 auto;padding:44px 24px 60px}
+header{display:flex;align-items:center;gap:22px}
+.badge{width:62px;height:72px;background:var(--red);clip-path:polygon(0 0,100% 0,100% 62%,50% 100%,0 62%);display:grid;place-items:center;font:700 30px Bahnschrift,sans-serif;color:#fff}
+h1{font-size:68px;line-height:1;text-transform:uppercase;font-weight:700;letter-spacing:.5px}
+.sub{font-size:11px;letter-spacing:2px;color:var(--dim);text-transform:uppercase;margin-top:6px}
+nav{display:flex;flex-wrap:wrap;margin-top:28px;background:#070d1d;border-bottom:1px solid var(--line);border-top:1px solid var(--line)}
+nav a{padding:20px 30px;text-transform:uppercase;font-size:19px;font-weight:600;color:var(--text);text-decoration:none;letter-spacing:.3px}
+nav a.on{background:var(--gold);color:#14182b}
+nav a.off{color:#5d6a90;cursor:default}
+.bar{display:flex;align-items:center;gap:12px;margin:42px 0 16px}
+.bar h2{font-size:56px;font-weight:700;flex:1;line-height:1}
+input,select{background:var(--panel);border:1px solid var(--line);color:var(--text);padding:10px 14px;font:inherit;border-radius:4px}
+input{width:230px}
+table{width:100%;border-collapse:collapse}
+th{background:#0c1530;font-size:13px;font-weight:600;color:var(--text);padding:11px 8px;border-left:1px solid var(--line);cursor:pointer;white-space:nowrap}
+th.s::after{content:" ↑";color:var(--gold)}th.s.d::after{content:" ↓"}
+td{padding:11px 8px;text-align:center;border-bottom:1px solid #0a1226;font-variant-numeric:tabular-nums}
+tbody tr{background:var(--row)}tbody tr:nth-child(even){background:var(--row2)}
+tbody tr[data-id]{cursor:pointer}tbody tr[data-id]:hover{background:#1d2c55}
+td.n{color:var(--dim)}td.name{text-align:left;font-weight:700;font-size:15.5px}td.pos{color:var(--dim)}
+.good{color:var(--green)}.bad{color:var(--bad)}
+.stars{white-space:nowrap;letter-spacing:1px;font-size:15px}
+.stars i{font-style:normal;color:#2d3a63}.stars i.f{color:var(--gold)}
+.stars i.h{background:linear-gradient(90deg,var(--gold) 50%,#2d3a63 50%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.empty{padding:40px;text-align:center;color:var(--dim)}
+.hero{display:grid;grid-template-columns:170px 1fr 430px;gap:24px;align-items:center;margin-top:30px;padding:26px 30px 26px 0;background:linear-gradient(100deg,#25395f,#13203f 70%);border-top:1px solid #36496f}
+.face{height:200px;display:grid;place-items:end center}
+.face div{width:130px;height:150px;border-radius:60px 60px 0 0;background:linear-gradient(#3a4c78,#1b2748);display:grid;place-items:center;font:700 44px Bahnschrift,sans-serif;color:#7e8fba}
+.kick{color:var(--gold);font:700 13px "Segoe UI";letter-spacing:1px;text-transform:uppercase;display:flex;gap:10px;align-items:center}
+.kick::before{content:"";width:22px;height:3px;background:var(--gold)}
+.hero h2{font-size:68px;line-height:1.05;margin:6px 0 4px;font-weight:700}
+.meta{color:var(--dim);font-size:17px}
+.chip{display:inline-block;background:#070d1d;border:1px solid var(--line);font-weight:700;font-size:13px;padding:6px 10px;margin:10px 0 8px}
+.ab{display:flex;gap:26px;align-items:center;color:var(--dim)}
+.cv{border-left:1px solid #3a4c74;padding-left:28px}
+.cv h3{font-size:21px;text-transform:uppercase;font-weight:700;color:var(--text);margin-bottom:12px}
+.cv dl{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px}
+.cv dt{color:var(--dim);font-size:13px}.cv dd{font-weight:700;font-size:17px;margin-top:2px}
+.cols{display:grid;grid-template-columns:1fr 1.5fr;gap:56px;margin-top:40px}
+.cols h2,.seasons h2{font-size:40px;font-weight:700}
+.ph{margin-bottom:14px}
+.pitch{width:100%;max-width:290px;aspect-ratio:1.42;background:#1d4a34;border:1px solid #5b8a73;position:relative;flex:none}
+.posrow{display:flex;gap:18px}
+.plist{flex:1;min-width:0}.plist h4{font-size:17px;margin-bottom:6px}
+.plist div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.attrs{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;flex:1}
+.attrs div{display:flex;justify-content:space-between;padding:12px 0 8px;border-bottom:1px solid var(--line);font-size:16px}
+.attrs b{font-size:18px}
+.top{display:flex;gap:10px;align-items:center}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:6px 40px;margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
+.facts div{display:flex;justify-content:space-between;font-size:14px;color:var(--dim)}.facts b{color:var(--text)}
+.seasons{margin-top:44px}.seasons table{margin-top:14px}
+.back{color:var(--dim);text-decoration:none;font-size:14px}.back:hover{color:var(--gold)}
+.agrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 40px;margin-top:14px}.agrid h3{font-size:22px;margin-bottom:4px}.ar{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line)}.ar b{font-size:16px}.ar b.mid{color:var(--gold)}.ar b.lo{color:var(--dim)}
+.note{color:var(--dim);font-size:13px;margin-top:18px}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.atabs{display:none;gap:8px;margin:14px 0 4px;overflow-x:auto}
+.atabs button{flex:1;background:var(--panel);border:1px solid var(--line);color:var(--dim);font:600 16px "Bahnschrift SemiCondensed","Arial Narrow",sans-serif;padding:12px 10px;border-radius:4px;white-space:nowrap;cursor:pointer}
+.atabs button.on{background:var(--gold);color:#14182b;border-color:var(--gold)}
+.seasons.attrsec{margin-top:34px}
+.clubh{font:700 24px "Bahnschrift SemiCondensed","Arial Narrow",sans-serif;margin:26px 0 0;color:var(--gold);text-transform:uppercase}.clubh+.cabinet{margin-top:10px}
+.cabinet{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px;margin-top:16px}
+.trophy{background:var(--row);border:1px solid var(--line);padding:16px 12px 14px;text-align:center;opacity:.55}
+.trophy.got{opacity:1;border-color:#6b5a1f;background:linear-gradient(#1c2848,#15213f)}
+.timg{height:120px;display:grid;place-items:center}.timg img{max-height:120px;max-width:100%;object-fit:contain}
+.trophy:not(.got) img{filter:grayscale(1) brightness(.8)}
+.tn{font:700 18px "Bahnschrift SemiCondensed","Arial Narrow",sans-serif;margin-top:8px}.tc{color:var(--dim);font-size:13px;margin-top:4px}.tc b{color:var(--gold)}.tr{color:var(--dim);font-size:12px;margin-top:4px}
+.mbars>div{display:grid;grid-template-columns:130px 1fr 28px;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.mbars i{height:8px;background:#22305a;display:block}.mbars em{display:block;height:100%;background:var(--gold)}.mbars b{text-align:right}
+code{background:#0c1530;padding:1px 5px}
+@media(max-width:900px){.hero,.cols{grid-template-columns:1fr}.cv{border:0;padding:0 20px}h1{font-size:44px}.bar{flex-wrap:wrap}.bar h2{font-size:40px}.posrow,.top{flex-wrap:wrap}}
+@media(max-width:700px){
+ .wrap{padding:20px 12px 40px}
+ header{gap:14px}.badge{width:44px;height:52px;font-size:22px}h1{font-size:34px}.sub{font-size:10px;letter-spacing:1.4px}
+ nav{margin-top:18px;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+ nav a{padding:15px 16px;font-size:16px;white-space:nowrap}
+ .bar{margin:24px 0 12px;gap:8px}.bar h2{flex:1 1 100%;font-size:36px}
+ .bar input{flex:1 1 100%;width:auto}.bar select{flex:1 1 0;min-width:0;padding:10px 6px;font-size:13px}td.pos{font-size:11px;padding:12px 2px}td.name{max-width:30vw;padding-left:6px}.stars{font-size:10px!important}th{padding:10px 2px!important;font-size:11px!important}td{padding:12px 3px!important}
+ .mh{display:none}
+ th{padding:10px 4px;font-size:12px}td{padding:12px 4px;font-size:14px}
+ td.name{font-size:14.5px;text-align:left}.stars{font-size:12px;letter-spacing:0}
+ .hero{grid-template-columns:96px 1fr;gap:10px 14px;padding:16px 14px;margin-top:18px}
+ .hero .face{height:120px}.hero .face div{width:90px;height:100px;font-size:30px}
+ .hero h2{font-size:38px}.meta{font-size:15px}.ab{flex-wrap:wrap;gap:6px 18px;font-size:14px}
+ .hero .cv{grid-column:1/-1;border:0;border-top:1px solid #3a4c74;padding:14px 0 0}
+ .cols{gap:30px;margin-top:30px}.cols h2,.seasons h2{font-size:32px}
+ .posrow{flex-direction:column}.pitch{max-width:100%}
+ .top{flex-direction:column;align-items:stretch}.top svg{align-self:center}
+ .atabs{display:flex}
+ .agrid{display:block}.agrid h3{display:none}.ag{display:none}.ag.on{display:block}
+ .ar{padding:12px 4px;font-size:16px}.ar b{font-size:18px}
+ .seasons .ph{flex-wrap:wrap;gap:10px}
+ .seasons table{min-width:640px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="badge">L</div><div><h1>Lille OSC</h1><div class="sub">Lewis Dezso's save companion</div></div></header>
+<nav id="nav"></nav>
+<main id="app"></main>
+</div>
+<script src="data.js"></script>
+<script src="honours.js"></script>
+<script>
+const MAX_CA=Math.max(...SQUAD.map(p=>p.ca),1),LAST=Math.max(...Object.keys(DATA).map(Number));
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nice=k=>k[0].toUpperCase()+k.slice(1).replace(/_/g,' ');
+const label=y=>`${y}/${String(y+1).slice(2)}`;
+const NATIONS={143:'France'};
+const POSG={GK:0,D:1,DL:1,DC:1,DR:1,SW:1,WB:2,WBL:2,WBR:2,DM:3,M:4,MC:4,ML:4,MR:4,AM:5,AMC:5,AML:5,AMR:5,ST:6,STC:6};
+const GROUPS=['GK','D','WB','DM','M','AM','ST'];
+const grp=p=>GROUPS[POSG[p.pos[0]]??4];
+const stars=(v,max)=>{const s=Math.round(v/max*5*2)/2;return `<span class="stars">${[1,2,3,4,5].map(i=>`<i class="${s>=i?'f':s>=i-.5?'h':''}">★</i>`).join('')}</span>`};
+const f1=v=>v==null?'—':(+v).toFixed(1);
+const money=n=>n==null?'—':n.toLocaleString('en-GB');
+const niceDate=d=>d?new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'—';
+const STATUS={star_player:'Star player',important_player:'Important player',regular_starter:'Regular starter',squad_player:'Squad player',fringe_player:'Fringe player',impact_sub:'Impact sub',youngster:'Youngster',breakthrough_prospect:'Breakthrough prospect',future_prospect:'Future prospect',b_team_regular:'B team regular',cup_goalkeeper:'Cup goalkeeper'};
+const TEAMS={0:'First team',1:'Second squad',2:'Third squad'};
+let ui={q:'',team:'all',grp:'all',key:'pos',dir:1,focus:false,season:LAST};
+const YEARS=Object.keys(DATA).map(Number).sort((a,b)=>b-a);
+const tot=(p,k)=>p.seasons.filter(s=>s.year===ui.season).reduce((n,s)=>n+(s[k]||0),0);
+const avg=p=>{const r=p.seasons.filter(s=>s.year===ui.season&&s.rating!=null);const a=r.reduce((n,s)=>n+s.apps,0);return a?r.reduce((n,s)=>n+s.rating*s.apps,0)/a:null};
+const PLAYERS=SQUAD.map(p=>({...p,pos:p.natpos.length?p.natpos:['—']}));
+const val=(p,k)=>k==='name'?p.name:k==='pos'?(POSG[p.pos[0]]??4):k==='rating'?(avg(p)??-1):['apps','mins','goals','assists'].includes(k)?tot(p,k):p[k];
+
+const seasonSelect=()=>`<select id="season">${YEARS.map(y=>`<option value="${y}" ${ui.season===y?'selected':''}>${label(y)}${y===LAST?' · now':''}</option>`).join('')}</select>`;
+const cols=[['no','No.','mh'],['name','Player'],['pos','Pos'],['age','Age','mh'],['ca','Ability'],['pa','Potential','mh'],['apps','Apps'],['mins','Mins','mh'],['goals','Goals'],['assists','Assists','mh'],['rating','Avg']];
+const MH=new Set(['no','pa','mins','assists']);
+function squadPage(){
+  const q=ui.q.toLowerCase();
+  const rows=PLAYERS.filter(p=>(ui.team==='all'||p.team==+ui.team)&&(ui.grp==='all'||grp(p)===ui.grp)&&(!q||p.name.toLowerCase().includes(q)))
+    .sort((a,b)=>{const x=val(a,ui.key),y=val(b,ui.key);return ((x>y)-(x<y))*ui.dir||a.name.localeCompare(b.name)});
+  return `<div class="bar"><h2 class="cond">Our squad</h2><input id="q" placeholder="Find a player…" value="${esc(ui.q)}">
+  <select id="team"><option value="all">All squads</option>${Object.entries(TEAMS).map(([k,t])=>`<option value="${k}" ${ui.team==k?'selected':''}>${t}</option>`).join('')}</select>
+  <select id="grp"><option value="all">All positions</option>${GROUPS.map(g=>`<option ${ui.grp===g?'selected':''}>${g}</option>`).join('')}</select>${seasonSelect()}</div>
+  <div class="tw"><table><thead><tr>${cols.map(([k,t,h])=>`<th data-k="${k}" class="${h||''} ${ui.key===k?'s '+(ui.dir<0?'d':''):''}">${t}</th>`).join('')}</tr></thead><tbody>
+  ${rows.map(p=>`<tr data-id="${p.id}"><td class="n mh">—</td><td class="name">${esc(p.name)}</td><td class="pos">${esc(p.pos.join('/'))}</td><td class="mh">${p.age}</td>
+  <td>${stars(p.ca,MAX_CA)}</td><td class="mh">${stars(p.pa,MAX_CA)}</td><td>${tot(p,'apps')}</td><td class="mh">${tot(p,'mins').toLocaleString('en-GB')}</td><td>${tot(p,'goals')}</td><td class="mh">${tot(p,'assists')}</td>
+  ${(r=>`<td class="${r>=7?'good':''}">${r==null?'—':r.toFixed(2)}</td>`)(avg(p))}</tr>`).join('')}</tbody></table></div>
+  ${rows.length?'':'<div class="empty">No players match.</div>'}
+  <p class="note">Apps, minutes, goals and assists are ${label(ui.season)} league, cup and continental. Stars are ability scaled against the best player in the squad. Shirt numbers are not stored in the save.</p>`;
+}
+
+const AX=[['Technical','dribbling first_touch technique passing crossing'],['Finishing','finishing long_shots heading composure'],['Defending','tackling marking positioning anticipation'],['Mental','decisions composure vision teamwork work_rate'],['Physical','strength stamina natural_fitness balance'],['Speed','pace acceleration agility'],['Aerial','jumping_reach heading bravery'],['Creative','vision flair passing off_the_ball']];
+const GKAX=[['Shot stopping','reflexes handling one_on_ones'],['Aerial','aerial_reach command_of_area punching'],['Distribution','kicking throwing passing'],['Mental','decisions composure concentration anticipation'],['Communication','communication command_of_area'],['Physical','strength natural_fitness balance'],['Speed','pace acceleration agility'],['Positioning','positioning concentration']];
+const ATTR_GROUPS={Technical:'corners crossing dribbling finishing first_touch free_kick_taking heading long_shots long_throws marking passing penalty_taking tackling technique',Mental:'aggression anticipation bravery composure concentration decisions determination flair leadership off_the_ball positioning teamwork vision work_rate',Physical:'acceleration agility balance jumping_reach natural_fitness pace stamina strength',Goalkeeping:'aerial_reach command_of_area communication eccentricity first_touch handling kicking one_on_ones passing punching reflexes rushing_out throwing'};
+const attrGroups=gk=>Object.entries(ATTR_GROUPS).filter(([g])=>g==='Goalkeeping'?gk:true);
+const GKONLY=['reflexes','handling','one_on_ones','command_of_area','aerial_reach','kicking','punching','throwing','rushing_out','eccentricity'];
+const HIDDEN=['consistency','dirtiness','important_matches','injury_proneness','versatility','long_throws','penalty_taking','free_kick_taking','corners'];
+function radar(p,gk){
+  const ax=(gk?GKAX:AX).map(([n,ks])=>{const l=ks.split(' ').map(k=>p.attrs[k]||0);return [n,l.reduce((a,b)=>a+b,0)/l.length]});
+  const R=60,pt=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/ax.length;return [100+Math.cos(a)*r,100+Math.sin(a)*r].map(n=>n.toFixed(1))};
+  return `<svg viewBox="-25 0 250 200" width="260" height="210">${[.25,.5,.75,1].map(f=>`<polygon points="${ax.map((_,i)=>pt(i,R*f).join(',')).join(' ')}" fill="none" stroke="#2c3a66"/>`).join('')}
+  <polygon points="${ax.map(([,v],i)=>pt(i,R*v/20).join(',')).join(' ')}" fill="rgba(111,224,143,.28)" stroke="#6fe08f" stroke-width="1.5"/>
+  ${ax.map(([n,v],i)=>{const [x,y]=pt(i,R+16);return `<text x="${x}" y="${y}" fill="#c9d1ea" font-size="8" text-anchor="middle" dominant-baseline="middle">${Math.round(v)} ${n}</text>`}).join('')}</svg>`;
+}
+const PITCH={gk:[5,50],sw:[14,50],dl:[24,14],dc:[24,50],dr:[24,86],wbl:[38,8],wbr:[38,92],dm:[40,50],ml:[56,10],mc:[56,50],mr:[56,90],aml:[76,10],amc:[72,50],amr:[76,90],stc:[90,50]};
+const PNAME={gk:'Goalkeeper',sw:'Sweeper',dl:'Left back',dc:'Centre back',dr:'Right back',wbl:'Left wing-back',wbr:'Right wing-back',dm:'Defensive midfielder',ml:'Left midfielder',mc:'Central midfielder',mr:'Right midfielder',aml:'Left winger',amc:'Attacking midfielder',amr:'Right winger',stc:'Striker'};
+function pitch(p){
+  const dots=Object.entries(PITCH).map(([k,[x,y]])=>{const v=p.posrate[k]||0,s=v>=12?12:5;
+    const st=v>=18?'background:#6fe08f;box-shadow:0 0 0 3px rgba(111,224,143,.25)':v>=12?'background:#d9b44a':'border:1px solid #4d7e66';
+    return `<span style="position:absolute;left:${x}%;top:${y}%;width:${s}px;height:${s}px;margin:-${s/2}px;border-radius:50%;${st}"></span>`}).join('');
+  return `<div class="pitch"><svg viewBox="0 0 100 70" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%" fill="none" stroke="#5b8a73" stroke-width=".4"><line x1="50" y1="0" x2="50" y2="70"/><circle cx="50" cy="35" r="8"/><rect x="0" y="16" width="14" height="38"/><rect x="86" y="16" width="14" height="38"/></svg>${dots}</div>`;
+}
+function playerPage(p){
+  const gk=p.natpos.includes('GK');
+  const pr=Object.entries(p.posrate).filter(([,v])=>v>=10).sort((x,y)=>y[1]-x[1]);
+  const foot=v=>v>=19?['Very strong','good']:v>=15?['Strong','good']:v>=10?['Fairly strong','']:['Weak','bad'];
+  const [l,r]=p.feet.map(foot),prof=p.personality.professionalism;
+  const personality=prof>=18?'Model professional':prof>=15?'Professional':prof>=12?'Fairly professional':prof>=8?'Casual':'Unprofessional';
+  const rows=p.seasons.filter(s=>s.year===ui.season).map(s=>`<tr><td>${label(s.year)}</td><td>${nice(s.kind)}</td><td>${s.apps}</td><td>${(s.mins||0).toLocaleString('en-GB')}</td><td>${s.goals}</td><td>${s.assists}</td><td>${s.motm||0}</td><td>${f1(s.xg)}</td><td>${f1(s.xa)}</td><td>${s.shots??'—'}</td><td>${s.passpct==null?'—':Math.round(s.passpct)+'%'}</td><td>${s.keypasses??'—'}</td><td>${s.tackles??'—'}</td><td>${s.ints??'—'}</td><td>${s.yc??0}/${s.rc??0}</td>${gk?`<td>${s.cs??'—'}</td>`:''}<td>${s.rating==null?'—':s.rating.toFixed(2)}</td></tr>`).join('');
+  const initials=p.name.split(' ').map(w=>w[0]).slice(0,2).join('');
+  return `<p style="margin-top:34px"><a class="back" href="#squad">← Our squad</a></p>
+  <section class="hero"><div class="face"><div>${esc(initials)}</div></div>
+  <div><div class="kick">${esc(TEAMS[p.team]||'')} · ${esc(p.natpos.join('/'))} · Lille OSC</div><h2 class="cond">${esc(p.name)}</h2>
+  <div class="meta">${NATIONS[p.nat]?esc(NATIONS[p.nat])+' · ':''}${p.age} years${p.status?' · '+esc(STATUS[p.status]||''):''}</div>
+  ${p.loan||p.joined?`<div class="chip">${p.loan?'On loan from '+esc(p.loan):'Joined '+niceDate(p.joined)}</div>`:'<div style="height:12px"></div>'}
+  <div class="ab"><span>Ability ${stars(p.ca,MAX_CA)}</span><span>Potential ${stars(p.pa,MAX_CA)}</span></div></div>
+  <div class="cv"><h3>Contract &amp; value</h3><dl><div><dt>Wage</dt><dd>${money(p.wage)}</dd></div><div><dt>Transfer value</dt><dd>${money(p.value)}</dd></div>
+  <div><dt>Contract ends</dt><dd>${niceDate(p.until)}</dd></div><div><dt>Agreed playing time</dt><dd>${esc(STATUS[p.status]||'—')}</dd></div></dl></div></section>
+  <section class="seasons attrsec"><h2 class="cond">Attributes</h2><div class="atabs">${attrGroups(gk).map(([g],n)=>`<button data-ag="${g}" class="${n?'':'on'}">${g}</button>`).join('')}</div><div class="agrid">${attrGroups(gk).map(([g,ks],n)=>`<div class="ag ${n?'':'on'}" data-g="${g}"><h3>${g}</h3>${ks.split(' ').filter(k=>p.attrs[k]!=null).map(k=>{const v=p.attrs[k];return `<div class="ar"><span>${nice(k)}</span><b class="${v>=15?'good':v<=6?'bad':v>=11?'mid':'lo'}">${v}</b></div>`}).join('')}</div>`).join('')}</div></section>
+  <div class="cols"><section><div class="ph"><h2 class="cond">Positions</h2></div><div class="posrow">${pitch(p)}<div class="plist"><h4>Position ratings</h4>${pr.map(([k,v])=>`<div><span>${PNAME[k]||k}</span>${stars(v,20)}</div>`).join('')}</div></div></section>
+  <section><div class="ph"><h2 class="cond">Profile</h2></div><div class="top" style="justify-content:space-between">${radar(p,gk)}<div class="facts" style="flex:1;margin:0;border:0;padding:0;grid-template-columns:1fr"><div>Height<b>${Math.floor(p.height/2.54/12)}′ ${Math.round(p.height/2.54%12)}″</b></div><div>Personality<b>${personality}</b></div>
+  <div>Left foot<b class="${l[1]}">${l[0]}</b></div><div>Right foot<b class="${r[1]}">${r[0]}</b></div>${p.traits.length?`<div>Traits<b>${p.traits.map(nice).join(', ')}</b></div>`:''}</div></div></section></div>
+  <section class="seasons"><div class="ph" style="display:flex;justify-content:space-between;align-items:center"><h2 class="cond">Season stats</h2>${seasonSelect()}</div>${rows?`<div class="tw"><table><thead><tr>${['Season','Competition','Apps','Mins','Goals','Assists','POTM','xG','xA','Shots','Pass %','Key passes','Tackles','Ints','YC/RC',...(gk?['Clean sheets']:[]),'Avg'].map(h=>`<th style="cursor:default">${h}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`:`<p class="note">No competitive appearances in ${label(ui.season)}.</p>`}
+  <p class="note">Wage and value are in the save's own currency. The save has no portraits, flags or role ratings, so those are left out.</p></section>`;
+}
+
+
+/* ---------- Manager ---------- */
+const cup=(c,label)=>`data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 150"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="${c}" stop-opacity=".55"/><stop offset=".5" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity=".55"/></linearGradient></defs><path d="M30 20h60v34c0 20-13 34-30 34S30 74 30 54z" fill="url(#g)"/><path d="M30 28H12c0 22 8 34 22 38M90 28h18c0 22-8 34-22 38" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round"/><rect x="54" y="86" width="12" height="26" fill="${c}"/><rect x="36" y="112" width="48" height="12" rx="3" fill="${c}"/><text x="60" y="52" font-family="Arial" font-weight="700" font-size="18" fill="#0a1226" text-anchor="middle">${label}</text></svg>`)}`;
+const initialsOf=n=>n.replace(/UEFA /,'').split(/\s+/).map(w=>w[0]).join('').slice(0,3).toUpperCase();
+function recordRows(){
+  return YEARS.slice().sort((a,b)=>b-a).map(y=>{
+    const ms=(DATA[y]?.matches||[]).filter(m=>m.score);
+    if(!ms.length)return null;
+    const r=ms.reduce((t,m)=>{const [f,a]=m.score;t.gf+=f;t.ga+=a;f>a?t.w++:f<a?t.l++:t.d++;return t},{w:0,d:0,l:0,gf:0,ga:0});
+    return {y,n:ms.length,...r,of:(DATA[y].matches||[]).length};
+  }).filter(Boolean);
+}
+function cabinet(won,second,yrs){
+  const clubs=[...new Set(TROPHIES.map(t=>t.club))];
+  return clubs.map(c=>{
+    const ts=TROPHIES.filter(t=>t.club===c&&won(t).length);
+    if(!ts.length)return '';
+    return `<h3 class="clubh">${esc(c)}</h3><div class="cabinet">${ts.map(t=>{const w=won(t),r=second(t);return `<div class="trophy got"><div class="timg"><img src="${esc(t.img)}" alt="${esc(t.name)}" onerror="this.onerror=null;this.src=this.dataset.ph" data-ph="${cup(t.colour,t.abbr||initialsOf(t.name))}"></div>
+    <div class="tn">${esc(t.name)}</div><div class="tc"><b>${w.length}×</b> ${esc(yrs(w))}</div>${r.length?`<div class="tr">Runner-up ${esc(yrs(r))}</div>`:''}</div>`}).join('')}</div>`}).join('');
+}
+function managerPage(){
+  const m=MANAGER||{name:'—'};
+  const rec=recordRows();
+  const T=rec.reduce((t,r)=>{for(const k of ['n','w','d','l','gf','ga'])t[k]=(t[k]||0)+r[k];return t},{});
+  const pers=m.personality||{};
+  const bars=[['Ambition','ambition'],['Loyalty','loyalty'],['Professionalism','professionalism'],['Adaptability','adaptability'],['Pressure','pressure'],['Temperament','temperament'],['Sportsmanship','sportsmanship']];
+  const won=t=>HONOURS.filter(h=>h.trophy===t.id&&h.type==='winner');
+  const second=t=>HONOURS.filter(h=>h.trophy===t.id&&h.type==='runner-up');
+  const total=HONOURS.filter(h=>h.type==='winner').length;
+  const yrs=hs=>hs.filter(h=>h.season!=null).map(h=>label(h.season)).join(', ');
+  return `<p style="margin-top:34px"><a class="back" href="#squad">← Our squad</a></p>
+  <section class="hero mgr"><div class="face"><div>${esc((m.name||'').split(' ').map(w=>w[0]).join(''))}</div></div>
+  <div><div class="kick">Manager · Lille OSC</div><h2 class="cond">${esc(m.name)}</h2>
+  <div class="meta">${m.age?m.age+' years':''}${m.birth_date?' · born '+niceDate(m.birth_date):''}</div>
+  <div class="chip">${m.contract_start?'At the club since '+niceDate(m.contract_start):''}</div>
+  <div class="ab"><span>Honours <b style="color:var(--text)">${total}</b></span><span>Matches <b style="color:var(--text)">${T.n||0}</b></span></div></div>
+  <div class="cv"><h3>Contract</h3><dl><div><dt>Wage</dt><dd>${money(m.wage)}</dd></div><div><dt>Contract ends</dt><dd>${niceDate(m.contract_end)}</dd></div></dl></div></section>
+  <section class="seasons"><h2 class="cond">Honours</h2>
+  ${cabinet(won,second,yrs)}
+  <p class="note">Honours come from the manager bio in the game and are listed in <code>site/honours.js</code>. Add a line there when you win something. Years are the season each one belongs to. Pictures are read from <code>site/trophies/</code> by file name, and a placeholder cup shows until the file exists.</p></section>
+  <div class="cols"><section><div class="ph"><h2 class="cond">Record</h2></div>
+  ${rec.length?`<div class="tw"><table><thead><tr>${['Season','P','W','D','L','GF','GA','Win %'].map(h=>`<th style="cursor:default">${h}</th>`).join('')}</tr></thead><tbody>
+  ${rec.map(r=>`<tr><td>${label(r.y)}</td><td>${r.n}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td>${r.gf}</td><td>${r.ga}</td><td>${Math.round(r.w/r.n*100)}%</td></tr>`).join('')}
+  <tr style="font-weight:700"><td>Total</td><td>${T.n}</td><td>${T.w}</td><td>${T.d}</td><td>${T.l}</td><td>${T.gf}</td><td>${T.ga}</td><td>${Math.round(T.w/T.n*100)}%</td></tr></tbody></table></div>`:'<p class="note">No results in the save.</p>'}
+  <p class="note">All competitions, from the results the save still holds. Older seasons can be incomplete.</p></section>
+  <section><div class="ph"><h2 class="cond">Personality</h2></div><div class="mbars">${bars.map(([n,k])=>pers[k]==null?'':`<div><span>${n}</span><i><em style="width:${pers[k]/20*100}%"></em></i><b>${pers[k]}</b></div>`).join('')}</div></section></div>`;
+}
+
+const NAV=[['Overview'],['Squad','#squad'],['Competitions'],['Tactics'],['Manager','#manager'],['Transfers'],['Records'],['History']];
+function renderNav(route){document.getElementById('nav').innerHTML=NAV.map(([n,h])=>h?`<a href="${h}" class="${route===n.toLowerCase()?'on':''}">${n}</a>`:`<a class="off">${n}</a>`).join('')+'<a href="classic.html" style="margin-left:auto;color:#98a3c2;font-size:15px">Classic view</a>'}
+function render(){
+  const m=location.hash.match(/^#player\/(\d+)/),p=m&&PLAYERS.find(x=>x.id==m[1]);
+  const mgr=location.hash==='#manager';
+  renderNav(mgr?'manager':'squad');
+  document.getElementById('app').innerHTML=mgr?managerPage():p?playerPage(p):squadPage();
+  document.title=(mgr?'Manager':p?p.name:'Our squad')+' · Lille OSC';
+  if(!p&&!mgr&&ui.focus){const q=document.getElementById('q');q.focus();q.setSelectionRange(q.value.length,q.value.length)}
+}
+document.addEventListener('click',e=>{
+  const ab=e.target.closest('button[data-ag]');
+  if(ab){document.querySelectorAll('.atabs button,.ag').forEach(x=>x.classList.toggle('on',(x.dataset.ag||x.dataset.g)===ab.dataset.ag));return}
+  const r=e.target.closest('tr[data-id]'),h=e.target.closest('th[data-k]');
+  if(r){location.hash='#player/'+r.dataset.id;scrollTo(0,0)}
+  if(h&&h.dataset.k!=='no'){const k=h.dataset.k;ui.dir=ui.key===k?-ui.dir:(['name','pos','age'].includes(k)?1:-1);ui.key=k;ui.focus=false;render()}
+});
+document.addEventListener('input',e=>{if(e.target.id==='q'){ui.q=e.target.value;ui.focus=true;render()}});
+document.addEventListener('change',e=>{if(e.target.id==='season'){ui.season=+e.target.value;ui.focus=false;render()}
+  if(e.target.id==='team'||e.target.id==='grp'){ui[e.target.id]=e.target.value;ui.focus=false;render()}});
+addEventListener('hashchange',render);
+render();
+</script>
+</body>
+</html>

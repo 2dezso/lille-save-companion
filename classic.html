@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lille · save companion</title>
+<style>
+:root{--ink:#14182b;--red:#c8102e;--paper:#f4efe2;--card:#1d2340;--text:#eef0f7;--dim:#a6adc8}
+*{box-sizing:border-box;margin:0}
+body{background:var(--ink);color:var(--text);font:15px/1.5 system-ui,"Segoe UI",sans-serif;padding:32px 16px}
+main,header{max-width:1100px;margin:0 auto}
+h1,h2,.big{font-family:"Bahnschrift SemiCondensed","Arial Narrow",sans-serif;text-transform:uppercase;line-height:1.05}
+h1{font-size:52px;border-left:10px solid var(--red);padding-left:14px}
+header p{color:var(--dim)}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:20px 0;border-bottom:1px solid #353c63;padding-bottom:10px}
+button,select{font:inherit;background:var(--card);color:var(--text);border:0;padding:8px 16px;cursor:pointer}
+button[aria-pressed=true]{background:var(--red)}
+select{margin-left:auto}
+.grid{display:grid;grid-template-columns:2fr 1fr;gap:20px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.paper{background:var(--paper);color:#1c1a17;padding:28px;font-family:Georgia,serif}
+.paper .mast{font-size:38px;font-style:italic;text-align:center;border-bottom:3px double #1c1a17;margin-bottom:16px}
+.paper h2{font-size:56px;margin-bottom:12px}
+.card{background:var(--card);padding:24px;border-top:4px solid var(--red)}
+.big{font-size:36px}
+.stats{display:flex;gap:24px;margin-top:12px}.stats b{display:block;font-size:30px}
+.wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--card);font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;text-align:right;border-bottom:1px solid #30375c;white-space:nowrap}
+th{color:var(--dim);font-weight:600;cursor:pointer}
+th.l,td.l{text-align:left}
+td.s{white-space:normal;color:var(--dim);font-size:13px}
+.tag{font-size:11px;color:var(--dim);border:1px solid #4a527d;padding:0 5px;margin-left:8px}
+.W{color:#5fd38d}.L{color:#ff7a7a}.D{color:#f2c94c}
+.note{color:var(--dim);margin:12px 0}
+tr[data-id]{cursor:pointer}tr[data-id]:hover{background:#2a3157}
+.attrs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;margin-top:20px}
+.attrs h3{color:var(--dim);margin-bottom:6px}
+.attrs div div{display:flex;justify-content:space-between;border-bottom:1px solid #30375c;padding:3px 0}
+.hi{color:#5fd38d;font-weight:700}.mid{color:#f2c94c}
+</style>
+</head>
+<body>
+<header><h1>Lille OSC</h1><p>Lewis Dezso's save companion</p><nav></nav></header>
+<main></main>
+<script src="data.js"></script>
+<script>
+const label=y=>`${y}/${String(y+1).slice(2)}`;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let page='Overview',season=Math.max(...Object.keys(DATA).map(Number)),sort={key:'goals',dir:-1};
+const total=(p,k)=>['league','cup','continental'].reduce((n,c)=>n+(p[c]?.[k]||0),0);
+const result=m=>!m.score?'':m.score[0]>m.score[1]?'W':m.score[0]<m.score[1]?'L':'D';
+const niceDate=d=>new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+const tag=p=>p.left?'<span class="tag">left</span>':'';
+
+function overview({players,matches}){
+  const top=[...players].sort((a,b)=>total(b,'goals')-total(a,'goals')||total(b,'assists')-total(a,'assists'))[0];
+  if(!top)return '<p class="note">No data for this season.</p>';
+  const scored=matches.filter(m=>m.score&&m.comp==='Ligue 1');
+  const best=[...scored].sort((a,b)=>(b.score[0]-b.score[1])-(a.score[0]-a.score[1])||b.score[0]-a.score[0])[0];
+  let head,body;
+  if(best&&best.score[0]>best.score[1]){
+    const s=best.scorers.map(([n,g])=>esc(n)+(g>1?` (${g})`:'')).join(', ');
+    head=`${best.score[0]}–${best.score[1]} against ${esc(best.opp)}`;
+    body=`Lille's biggest recorded league win of ${label(season)} came ${best.home?'at home':'away'} on ${niceDate(best.date)}.`+(s?` Scorers: ${s}.`:'');
+  }else{
+    head=`${esc(top.name)} leads the line`;
+    body=`${total(top,'goals')} goals and ${total(top,'assists')} assists in ${total(top,'apps')} appearances made ${esc(top.name)} Lille's leading scorer in ${label(season)}.`;
+  }
+  const wdl=['W','D','L'].map(r=>scored.filter(m=>result(m)===r).length);
+  const record=scored.length
+    ?`<p class="note">League matches with a saved score: ${scored.length}. Won ${wdl[0]}, drew ${wdl[1]}, lost ${wdl[2]}.</p>`
+    :'<p class="note">The save no longer holds league scores for this season.</p>';
+  return `<div class="grid"><article class="paper"><div class="mast">La Gazette du Nord</div><h2>${head}</h2><p>${body}</p></article>
+  <aside class="card"><p class="note">Player of the season by goals</p><div class="big">${esc(top.name)}${tag(top)}</div>
+  <div class="stats"><span><b>${total(top,'apps')}</b>apps</span><span><b>${total(top,'goals')}</b>goals</span><span><b>${total(top,'assists')}</b>assists</span></div></aside></div>${record}`;
+}
+
+const cols=[['name','Player'],['lapps','Lge apps'],['lgoals','Lge goals'],['lassists','Lge assists'],['apps','All apps'],['goals','All goals'],['assists','All assists']];
+const value=(p,k)=>k==='name'?p.name:k[0]==='l'?p.league?.[k.slice(1)]||0:total(p,k);
+function squad({players}){
+  const rows=[...players].sort((a,b)=>{const x=value(a,sort.key),y=value(b,sort.key);return (x>y?1:x<y?-1:0)*sort.dir});
+  return `<div class="wrap"><table><tr>${cols.map(([k,t])=>`<th data-k="${k}" class="${k==='name'?'l':''}">${t}${sort.key===k?(sort.dir>0?' ↑':' ↓'):''}</th>`).join('')}</tr>
+  ${rows.map(p=>`<tr><td class="l">${esc(p.name)}${tag(p)}</td>${cols.slice(1).map(([k])=>`<td>${value(p,k)}</td>`).join('')}</tr>`).join('')}</table></div>
+  <p class="note">"All" means league, cup and continental. Friendlies and internationals are left out.</p>`;
+}
+
+function matchList({matches}){
+  return `<div class="wrap"><table><tr><th class="l">Date</th><th class="l">Competition</th><th class="l">Opponent</th><th>Score</th><th>Shots</th><th>xG</th><th>Poss.</th><th class="l">Lille scorers</th></tr>
+  ${matches.map(m=>`<tr><td class="l">${niceDate(m.date)}</td><td class="l">${esc(m.comp)}</td><td class="l">${esc(m.opp)} (${m.home?'H':'A'})</td>
+  <td class="${result(m)}">${m.score?m.score.join('–')+' '+result(m):'—'}</td><td>${m.shots??'—'}</td><td>${m.xg==null?'—':m.xg.toFixed(2)}</td><td>${m.poss==null?'—':m.poss+'%'}</td>
+  <td class="l s">${m.scorers.map(([n,g])=>esc(n)+(g>1?` ×${g}`:'')).join(', ')}</td></tr>`).join('')}</table></div>
+  <p class="note">— means the save no longer holds it, and scorers are only kept for some matches. "Other" covers cups, Europe and friendlies. Scores are listed with Lille's goals first.</p>`;
+}
+
+const GROUPS={
+  Technical:'corners crossing dribbling finishing first_touch free_kick_taking heading long_shots long_throws marking passing penalty_taking tackling technique',
+  Goalkeeping:'aerial_reach command_of_area communication eccentricity first_touch handling kicking one_on_ones passing punching reflexes rushing_out throwing',
+  Mental:'aggression anticipation bravery composure concentration decisions determination flair leadership off_the_ball positioning teamwork vision work_rate',
+  Physical:'acceleration agility balance jumping_reach natural_fitness pace stamina strength'};
+const TEAMS={0:'First team',1:'Second squad',2:'Third squad'};
+let team=0,player=null,now={key:'ca',dir:-1};
+const nice=k=>k[0].toUpperCase()+k.slice(1).replace(/_/g,' ');
+const money=n=>n==null?'—':n.toLocaleString('en-GB');
+const rating=p=>p.rating==null?'—':p.rating.toFixed(2);
+const nowCols=[['name','Player'],['pos','Position'],['age','Age'],['ca','Ability'],['pa','Potential'],['rating','Avg rating'],['rated','Rated apps']];
+function profile(p){
+  const groups=Object.entries(GROUPS).filter(([g])=>g!==(p.pos.includes('GK')?'Technical':'Goalkeeping'));
+  const facts=[['Ability',p.ca+' / 200'],['Potential',p.pa+' / 200'],['Avg rating',rating(p)],['Value',money(p.value)],['Weekly wage',money(p.wage)],['Contract ends',p.until?niceDate(p.until):'—']];
+  return `<p><button data-back>← Current squad</button></p><div class="card" style="margin-top:12px"><div class="big">${esc(p.name)}</div>
+  <p class="note">${p.pos.join(', ')} · age ${p.age} · ${p.height} cm${p.loan?' · on loan from '+esc(p.loan):''}</p>
+  <div class="stats" style="flex-wrap:wrap">${facts.map(([k,v])=>`<span><b>${v}</b>${k}</span>`).join('')}</div>
+  <div class="attrs">${groups.map(([g,keys])=>`<div><h3>${g}</h3>${keys.split(' ').map(k=>{const v=p.attrs[k];return `<div><span>${nice(k)}</span><span class="${v>=15?'hi':v>=11?'mid':''}">${v??'—'}</span></div>`}).join('')}</div>`).join('')}</div>
+  <p class="note">Money is in the save's stored currency. Average rating covers ${label(2035)} league, cup and continental games.</p></div>`;
+}
+function currentSquad(){
+  const p=SQUAD.find(p=>p.id===player);
+  if(p)return profile(p);
+  const val=p=>now.key==='pos'?p.pos.join():p[now.key]??-1;
+  const rows=SQUAD.filter(p=>p.team===team).sort((a,b)=>{const x=val(a),y=val(b);return (x>y?1:x<y?-1:0)*now.dir});
+  return `<p class="note">${Object.entries(TEAMS).map(([k,t])=>`<button data-team="${k}" aria-pressed="${+k===team}">${t}</button>`).join(' ')} &nbsp;Click a player for the full profile.</p>
+  <div class="wrap"><table><tr>${nowCols.map(([k,t])=>`<th data-now="${k}" class="${k==='name'?'l':''}">${t}${now.key===k?(now.dir>0?' ↑':' ↓'):''}</th>`).join('')}</tr>
+  ${rows.map(p=>`<tr data-id="${p.id}"><td class="l">${esc(p.name)}</td><td>${p.pos.join(', ')}</td><td>${p.age}</td><td>${p.ca}</td><td>${p.pa}</td><td>${rating(p)}</td><td>${p.rated}</td></tr>`).join('')}</table></div>`;
+}
+
+const pages={Overview:overview,'Current squad':currentSquad,'Season stats':squad,Matches:matchList};
+function render(){
+  document.querySelector('nav').innerHTML=Object.keys(pages).map(n=>`<button data-page aria-pressed="${n===page}">${n}</button>`).join('')+
+    (page==='Current squad'?'':`<select aria-label="Season">${Object.keys(DATA).map(y=>`<option value="${y}" ${+y===season?'selected':''}>${label(+y)}</option>`).join('')}</select>`);
+  document.querySelector('main').innerHTML=pages[page](DATA[season]);
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button'),h=e.target.closest('th[data-k]');
+  const row=e.target.closest('tr[data-id]'),n=e.target.closest('th[data-now]');
+  if(b?.hasAttribute('data-page')){page=b.textContent;player=null;render()}
+  if(b?.dataset.team){team=+b.dataset.team;render()}
+  if(b?.hasAttribute('data-back')){player=null;render()}
+  if(row){player=+row.dataset.id;render();scrollTo(0,0)}
+  if(n){const k=n.dataset.now;now={key:k,dir:now.key===k?-now.dir:k==='name'||k==='pos'?1:-1};render()}
+  if(h){const k=h.dataset.k;sort={key:k,dir:sort.key===k?-sort.dir:k==='name'?1:-1};render()}
+});
+document.addEventListener('change',e=>{if(e.target.matches('select')){season=+e.target.value;render()}});
+const q=new URLSearchParams(location.search);
+if(pages[q.get('page')])page=q.get('page');
+if(q.get('player'))player=+q.get('player');
+if(DATA[q.get('season')])season=+q.get('season');
+render();
+</script>
+</body>
+</html>
