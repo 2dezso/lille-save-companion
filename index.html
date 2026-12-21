@@ -79,6 +79,21 @@ td.n{color:var(--dim)}td.name{text-align:left;font-weight:700;font-size:15.5px}t
 .mbars>div{display:grid;grid-template-columns:130px 1fr 28px;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
 .mbars i{height:8px;background:#22305a;display:block}.mbars em{display:block;height:100%;background:var(--gold)}.mbars b{text-align:right}
 code{background:#0c1530;padding:1px 5px}
+body.lock{overflow:hidden}
+#cardroot{position:fixed;inset:0;z-index:100;background:var(--bg);overflow:hidden}
+.cardin{position:absolute;left:50%;top:50%;width:900px;height:420px;transform-origin:center;display:grid;grid-template-columns:200px 1fr 210px;gap:18px;padding:14px 18px;background:linear-gradient(100deg,#1b2a4d,#0a1226 55%);font-size:11.5px}
+.cx{position:absolute;right:10px;top:6px;color:var(--dim);text-decoration:none;font-size:18px;padding:4px 8px;z-index:2}
+.cardin h4{font:700 15px "Bahnschrift SemiCondensed","Arial Narrow",sans-serif;color:var(--gold);text-transform:uppercase;margin-bottom:4px;letter-spacing:.5px}
+.cardin .cr{display:flex;justify-content:space-between;padding:2px 0;border-bottom:1px solid #1d2a50;line-height:15px}.cardin .cr b{font-size:12.5px}
+.cardin .cr b.good{color:var(--green)}.cardin .cr b.bad{color:var(--bad)}.cardin .cr b.mid{color:var(--gold)}.cardin .cr b.lo{color:var(--dim)}
+.c-l{display:flex;flex-direction:column;gap:4px;min-width:0}
+.c-av{width:64px;height:64px;border-radius:50%;background:linear-gradient(#3a4c78,#1b2748);display:grid;place-items:center;font:700 24px Bahnschrift,sans-serif;color:#9aa9d2}
+.c-name{font:700 27px/1.05 "Bahnschrift SemiCondensed","Arial Narrow",sans-serif;margin-top:4px}
+.c-sub{color:var(--dim);font-size:12px}.c-st{color:var(--dim);display:flex;gap:6px;align-items:center}.c-st .stars{font-size:13px}
+.c-l dl{display:grid;grid-template-columns:1fr 1fr;gap:5px 8px;margin-top:8px}.c-l dt{color:var(--dim);font-size:10px}.c-l dd{font-weight:700;font-size:12px}
+.c-full{margin-top:auto;color:var(--gold);text-decoration:none;font-size:12px}
+.c-m{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding-top:22px}
+.c-r{padding-top:22px}.c-p{margin-top:12px}.c-p .pitch{max-width:100%}
 @media(max-width:900px){.hero,.cols{grid-template-columns:1fr}.cv{border:0;padding:0 20px}h1{font-size:44px}.bar{flex-wrap:wrap}.bar h2{font-size:40px}.posrow,.top{flex-wrap:wrap}}
 @media(max-width:700px){
  .wrap{padding:20px 12px 40px}
@@ -246,12 +261,53 @@ function managerPage(){
   <section><div class="ph"><h2 class="cond">Personality</h2></div><div class="mbars">${bars.map(([n,k])=>pers[k]==null?'':`<div><span>${n}</span><i><em style="width:${pers[k]/20*100}%"></em></i><b>${pers[k]}</b></div>`).join('')}</div></section></div>`;
 }
 
+
+/* ---------- One-screen landscape player card ---------- */
+function cardHTML(p){
+  const gk=p.natpos.includes('GK'),a=p.attrs;
+  const G={Technical:'corners crossing dribbling finishing first_touch free_kick_taking heading long_shots long_throws marking passing penalty_taking tackling technique',Mental:ATTR_GROUPS.Mental,Physical:ATTR_GROUPS.Physical,Goalkeeping:ATTR_GROUPS.Goalkeeping};
+  const groups=(gk?['Goalkeeping','Mental','Physical']:['Technical','Mental','Physical']).map(g=>[g,G[g]]);
+  const col=v=>v>=15?'good':v<=6?'bad':v>=11?'mid':'lo';
+  const ss=p.seasons.filter(x=>x.year===ui.season);
+  const sum=k=>ss.reduce((n,x)=>n+(x[k]||0),0);
+  const apps=sum('apps'),mins=sum('mins');
+  const wavg=(k)=>{const w=ss.filter(x=>x[k]!=null);const t=w.reduce((n,x)=>n+x.apps,0);return t?w.reduce((n,x)=>n+x[k]*x.apps,0)/t:null};
+  const rows=[['Apps',apps],['Minutes',mins.toLocaleString('en-GB')],['Goals',sum('goals')],['Assists',sum('assists')],['Avg rating',avg(p)==null?'—':avg(p).toFixed(2)],['xG',f1(ss.some(x=>x.xg!=null)?sum('xg'):null)],['xA',f1(ss.some(x=>x.xa!=null)?sum('xa'):null)],['Shots',sum('shots')],['Pass %',wavg('passpct')==null?'—':Math.round(wavg('passpct'))+'%'],['Key passes',sum('keypasses')],['Tackles',sum('tackles')],['Interceptions',sum('ints')],['Cards (Y/R)',sum('yc')+' / '+sum('rc')],...(gk?[['Clean sheets',sum('cs')]]:[])];
+  const foot=v=>v>=19?'Very strong':v>=15?'Strong':v>=10?'Fairly strong':'Weak';
+  const initials=p.name.split(' ').map(w=>w[0]).slice(0,2).join('');
+  return `<div class="cardin" id="cardin"><a class="cx" href="#squad" aria-label="Close">✕</a>
+  <div class="c-l"><div class="c-av">${esc(initials)}</div><div class="c-name">${esc(p.name)}</div>
+   <div class="c-sub">${esc(p.natpos.join('/'))} · ${p.age} yrs${NATIONS[p.nat]?' · '+esc(NATIONS[p.nat]):''}</div>
+   <div class="c-st">Ability ${stars(p.ca,MAX_CA)}</div><div class="c-st">Potential ${stars(p.pa,MAX_CA)}</div>
+   <dl><div><dt>Wage</dt><dd>${money(p.wage)}</dd></div><div><dt>Value</dt><dd>${money(p.value)}</dd></div><div><dt>Contract</dt><dd>${niceDate(p.until)}</dd></div><div><dt>Role</dt><dd>${esc(STATUS[p.status]||'—')}</dd></div>
+   <div><dt>Height</dt><dd>${p.height} cm</dd></div><div><dt>Left</dt><dd>${foot(p.feet[0])}</dd></div><div><dt>Right</dt><dd>${foot(p.feet[1])}</dd></div></dl>
+   <a class="c-full" href="#player/${p.id}">Full profile →</a></div>
+  <div class="c-m">${groups.map(([g,ks])=>`<div><h4>${g}</h4>${ks.split(' ').filter(k=>a[k]!=null).map(k=>`<div class="cr"><span>${nice(k)}</span><b class="${col(a[k])}">${a[k]}</b></div>`).join('')}${g==='Physical'?`<div class="c-p"><h4>Positions</h4>${pitch(p)}</div>`:''}</div>`).join('')}</div>
+  <div class="c-r"><h4>${label(ui.season)} season</h4>${rows.map(([n,v])=>`<div class="cr"><span>${n}</span><b>${v}</b></div>`).join('')}</div></div>`;
+}
+function fitCard(){
+  const el=document.getElementById('cardin');if(!el)return;
+  const W0=900,H0=420,portrait=innerHeight>innerWidth&&innerWidth<900;
+  const vw=portrait?innerHeight:innerWidth,vh=portrait?innerWidth:innerHeight;
+  const sc=Math.min(vw/W0,vh/H0);
+  el.style.transform=`translate(-50%,-50%) ${portrait?'rotate(90deg) ':''}scale(${sc})`;
+}
+function syncCard(){
+  const m=location.hash.match(/^#card\/(\d+)/),p=m&&PLAYERS.find(x=>x.id==m[1]);
+  let root=document.getElementById('cardroot');
+  if(!p){if(root){root.remove();document.body.classList.remove('lock');if(document.fullscreenElement)document.exitFullscreen?.();try{screen.orientation?.unlock?.()}catch(e){}}return}
+  if(!root){root=document.createElement('div');root.id='cardroot';document.body.appendChild(root)}
+  root.innerHTML=cardHTML(p);document.body.classList.add('lock');fitCard();
+}
+addEventListener('resize',fitCard);addEventListener('orientationchange',()=>setTimeout(fitCard,200));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&location.hash.startsWith('#card/'))location.hash='#squad'});
+
 const NAV=[['Overview'],['Squad','#squad'],['Competitions'],['Tactics'],['Manager','#manager'],['Transfers'],['Records'],['History']];
 function renderNav(route){document.getElementById('nav').innerHTML=NAV.map(([n,h])=>h?`<a href="${h}" class="${route===n.toLowerCase()?'on':''}">${n}</a>`:`<a class="off">${n}</a>`).join('')+'<a href="classic.html" style="margin-left:auto;color:#98a3c2;font-size:15px">Classic view</a>'}
 function render(){
   const m=location.hash.match(/^#player\/(\d+)/),p=m&&PLAYERS.find(x=>x.id==m[1]);
-  const mgr=location.hash==='#manager';
-  renderNav(mgr?'manager':'squad');
+  const mgr=location.hash==='#manager',card=location.hash.startsWith('#card/');
+  renderNav(mgr?'manager':'squad');syncCard();
   document.getElementById('app').innerHTML=mgr?managerPage():p?playerPage(p):squadPage();
   document.title=(mgr?'Manager':p?p.name:'Our squad')+' · Lille OSC';
   if(!p&&!mgr&&ui.focus){const q=document.getElementById('q');q.focus();q.setSelectionRange(q.value.length,q.value.length)}
@@ -260,7 +316,10 @@ document.addEventListener('click',e=>{
   const ab=e.target.closest('button[data-ag]');
   if(ab){document.querySelectorAll('.atabs button,.ag').forEach(x=>x.classList.toggle('on',(x.dataset.ag||x.dataset.g)===ab.dataset.ag));return}
   const r=e.target.closest('tr[data-id]'),h=e.target.closest('th[data-k]');
-  if(r){location.hash='#player/'+r.dataset.id;scrollTo(0,0)}
+  if(r){
+    if(matchMedia('(pointer:coarse)').matches&&innerWidth<900&&document.documentElement.requestFullscreen){
+      document.documentElement.requestFullscreen().then(()=>screen.orientation?.lock?.('landscape')).catch(()=>{});}
+    location.hash='#card/'+r.dataset.id}
   if(h&&h.dataset.k!=='no'){const k=h.dataset.k;ui.dir=ui.key===k?-ui.dir:(['name','pos','age'].includes(k)?1:-1);ui.key=k;ui.focus=false;render()}
 });
 document.addEventListener('input',e=>{if(e.target.id==='q'){ui.q=e.target.value;ui.focus=true;render()}});
