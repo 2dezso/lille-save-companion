@@ -100,6 +100,28 @@ body.lock{overflow:hidden}
 .chip2{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;text-align:center;min-width:64px;padding:5px 7px;background:rgba(10,18,38,.88);border:1px solid #44598c;border-radius:6px;color:var(--text);text-decoration:none;line-height:1.15}
 a.chip2:hover{border-color:var(--gold);background:#16254a}
 .chip2 i{font-style:normal;font-size:10px;color:var(--gold);font-weight:700}.chip2 b{font-size:13px}.chip2 span{font-size:10px;color:var(--dim)}
+.ctabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:6px 0 16px;overflow-x:auto;scrollbar-width:none}
+.ctabs button{background:none;border:0;border-bottom:3px solid transparent;color:var(--dim);font:600 17px "Bahnschrift SemiCondensed","Arial Narrow",sans-serif;padding:12px 16px;cursor:pointer;white-space:nowrap}
+.ctabs button.on{color:var(--text);border-bottom-color:var(--gold)}
+.seg{display:inline-flex;border:1px solid var(--line);margin-bottom:8px}.seg button{background:var(--panel);border:0;color:var(--dim);padding:9px 18px;font:600 14px "Segoe UI";cursor:pointer}.seg button.on{background:#25395f;color:var(--text)}
+.mh{font:700 22px "Bahnschrift SemiCondensed","Arial Narrow",sans-serif;color:var(--dim);margin:22px 0 8px}.subh{font:700 24px "Bahnschrift SemiCondensed","Arial Narrow",sans-serif;margin:6px 0 10px}
+.mrow{display:grid;grid-template-columns:54px 190px 1fr 40px 54px;gap:12px;align-items:center;background:var(--row);border:1px solid var(--line);padding:12px 16px;margin-bottom:6px}
+.md{text-align:center;border-right:1px solid var(--line);padding-right:10px}.md b{display:block;font:700 26px "Bahnschrift SemiCondensed",sans-serif;line-height:1}.md span{font-size:11px;color:var(--dim)}
+.mc b{display:block;font-size:14px}.mc span{font-size:12px;color:var(--dim)}
+.mt div,.ms div{height:24px;line-height:24px;font-weight:600}.mt .us{color:var(--text);font-weight:800}.mt div:not(.us){color:var(--dim)}.ms{text-align:right;font:700 20px "Bahnschrift SemiCondensed",sans-serif}
+.mb{text-align:center;color:var(--dim);font-size:12px}
+i.rW,i.rD,i.rL{font-style:normal;display:inline-grid;place-items:center;width:26px;height:26px;font:700 13px "Segoe UI";border-radius:3px;margin-left:2px}
+i.rW{background:#1f5a39;color:#6fe08f}i.rD{background:#4d4520;color:#f2d14b}i.rL{background:#5c2530;color:#f0907a}
+.more{display:block;margin:16px auto;background:var(--panel);border:1px solid var(--line);color:var(--text);padding:11px 26px;cursor:pointer;font:600 14px "Segoe UI"}
+.stand td,.stand th{padding:9px 6px;font-size:13.5px}.stand .cl{text-align:left}.stand td.cl{font-weight:600}.stand .pts{font-weight:800;color:var(--gold)}.stand tr.me td{background:#2a3a1a!important;box-shadow:inset 0 1px 0 #f2d14b66,inset 0 -1px 0 #f2d14b66}.stand tr.me td.cl{color:var(--gold)}
+.stand tr.z1 td:first-child{border-left:4px solid #3fb86a}.stand tr.z2 td:first-child{border-left:4px solid #c9a23a}.stand tr.z3 td:first-child{border-left:4px solid #3b4468}.stand tr.gap td{text-align:center;color:var(--dim);padding:2px}.stand .fm{white-space:nowrap}
+.zk{display:inline-block;width:10px;height:10px;vertical-align:middle}.zk.z1{background:#3fb86a}.zk.z2{background:#c9a23a}
+.paper{background:#efe8d6;color:#1c1a17;padding:22px 28px 26px;margin-top:26px;font-family:Georgia,serif}
+.pmast{font:italic 700 42px Georgia,serif;text-align:center;border-bottom:3px double #1c1a17;padding-bottom:6px}.pdate{text-align:center;font-size:11px;letter-spacing:2px;text-transform:uppercase;margin:6px 0 14px;color:#5a5549}
+.phl{font:700 44px/1.02 "Bahnschrift SemiCondensed","Arial Narrow",sans-serif;text-transform:uppercase}.psub{font-size:17px;margin:10px 0 14px;max-width:760px}
+.pbtn{background:#1c1a17;color:#efe8d6;border:0;padding:8px 14px;font:600 13px "Segoe UI";cursor:pointer}
+.ovg{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:26px}.ovc h3{font:700 20px "Bahnschrift SemiCondensed",sans-serif;color:var(--gold);text-transform:uppercase;margin-bottom:8px}
+.ovc .mrow{grid-template-columns:54px 1fr 1fr 40px 44px}
 @media(max-width:900px){.hero,.cols{grid-template-columns:1fr}.cv{border:0;padding:0 20px}h1{font-size:44px}.bar{flex-wrap:wrap}.bar h2{font-size:40px}.posrow,.top{flex-wrap:wrap}}
 @media(max-width:700px){
  .wrap{padding:20px 12px 40px}
@@ -123,6 +145,10 @@ a.chip2:hover{border-color:var(--gold);background:#16254a}
  .ar{padding:12px 4px;font-size:16px}.ar b{font-size:18px}
  .seasons .ph{flex-wrap:wrap;gap:10px}
  .seasons table{min-width:640px}
+ .ovg{grid-template-columns:1fr}.phl{font-size:30px}.pmast{font-size:30px}.paper{padding:16px}
+ .mrow{grid-template-columns:44px 1fr 34px 40px;gap:8px;padding:10px}.mrow .mc{grid-column:2/4;grid-row:1}.mrow .mt{grid-column:2;grid-row:2}.mrow .ms{grid-column:3;grid-row:2}.mrow .md{grid-row:1/3;padding-right:6px}.mrow .mb{grid-column:4;grid-row:1/3}
+ .ovc .mrow{grid-template-columns:44px 1fr 34px 40px}
+ .stand td,.stand th{padding:8px 3px;font-size:12px}.stand .fm{display:none}.stand th:last-child{display:none}.bar h2{font-size:34px}
  .chip2{min-width:0;padding:3px 4px}.chip2 b{font-size:10px}.chip2 span{display:none}.chip2 i{font-size:8px}
 }
 </style>
@@ -150,7 +176,7 @@ const money=n=>n==null?'—':n.toLocaleString('en-GB');
 const niceDate=d=>d?new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'—';
 const STATUS={star_player:'Star player',important_player:'Important player',regular_starter:'Regular starter',squad_player:'Squad player',fringe_player:'Fringe player',impact_sub:'Impact sub',youngster:'Youngster',breakthrough_prospect:'Breakthrough prospect',future_prospect:'Future prospect',b_team_regular:'B team regular',cup_goalkeeper:'Cup goalkeeper'};
 const TEAMS={0:'First team',1:'Second squad',2:'Third squad'};
-let ui={q:'',team:'all',grp:'all',key:'pos',dir:1,focus:false,season:LAST};
+let ui={q:'',team:'all',grp:'all',key:'pos',dir:1,focus:false,season:LAST,cTab:'all',cView:'results',cShown:30,hl:0,list:'#overview'};
 const YEARS=Object.keys(DATA).map(Number).sort((a,b)=>b-a);
 const tot=(p,k)=>p.seasons.filter(s=>s.year===ui.season).reduce((n,s)=>n+(s[k]||0),0);
 const avg=p=>{const r=p.seasons.filter(s=>s.year===ui.season&&s.rating!=null);const a=r.reduce((n,s)=>n+s.apps,0);return a?r.reduce((n,s)=>n+s.rating*s.apps,0)/a:null};
@@ -281,7 +307,7 @@ function cardHTML(p){
   const rows=[['Apps',apps],['Minutes',mins.toLocaleString('en-GB')],['Goals',sum('goals')],['Assists',sum('assists')],['Avg rating',avg(p)==null?'—':avg(p).toFixed(2)],['xG',f1(ss.some(x=>x.xg!=null)?sum('xg'):null)],['xA',f1(ss.some(x=>x.xa!=null)?sum('xa'):null)],['Shots',sum('shots')],['Pass %',wavg('passpct')==null?'—':Math.round(wavg('passpct'))+'%'],['Key passes',sum('keypasses')],['Tackles',sum('tackles')],['Interceptions',sum('ints')],['Cards (Y/R)',sum('yc')+' / '+sum('rc')],...(gk?[['Clean sheets',sum('cs')]]:[])];
   const foot=v=>v>=19?'Very strong':v>=15?'Strong':v>=10?'Fairly strong':'Weak';
   const initials=p.name.split(' ').map(w=>w[0]).slice(0,2).join('');
-  return `<div class="cardin" id="cardin"><a class="cx" href="${ui.list||'#squad'}" aria-label="Close">✕</a>
+  return `<div class="cardin" id="cardin"><a class="cx" href="${ui.list||'#overview'}" aria-label="Close">✕</a>
   <div class="c-l"><div class="c-av">${esc(initials)}</div><div class="c-name">${esc(p.name)}</div>
    <div class="c-sub">${esc(p.natpos.join('/'))} · ${p.age} yrs${NATIONS[p.nat]?' · '+esc(NATIONS[p.nat]):''}</div>
    <div class="c-st">Ability ${stars(p.ca,MAX_CA)}</div><div class="c-st">Potential ${stars(p.pa,MAX_CA)}</div>
@@ -306,7 +332,7 @@ function syncCard(){
   root.innerHTML=cardHTML(p);document.body.classList.add('lock');fitCard();
 }
 addEventListener('resize',fitCard);addEventListener('orientationchange',()=>setTimeout(fitCard,200));
-addEventListener('keydown',e=>{if(e.key==='Escape'&&location.hash.startsWith('#card/'))location.hash=ui.list||'#squad'});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&location.hash.startsWith('#card/'))location.hash=ui.list||'#overview'});
 
 /* ---------- Tactics: most-used XI ---------- */
 const PX={goalkeeper:6,sweeper:14,defender_left:24,defender_centre:24,defender_right:24,wing_back_left:34,wing_back_right:34,defensive_midfielder:40,midfielder_left:56,midfielder_centre:56,midfielder_right:56,attacking_midfielder_left:75,attacking_midfielder_centre:75,attacking_midfielder_right:75,striker_centre:91};
@@ -335,20 +361,117 @@ function tacticsPage(){
   <p class="note">The XI most often picked in ${label(y)}: the player who has started most at each position, from the ${T.matches} matches where the full eleven are recorded. Tap a player for their card.</p>`;
 }
 
-const NAV=[['Overview'],['Squad','#squad'],['Competitions'],['Tactics','#tactics'],['Manager','#manager'],['Transfers'],['Records'],['History']];
+/* ---------- Competitions + Overview ---------- */
+const COMP_ORDER=[11,646,637,639,153,131];
+const compName=id=>COMPS[id]||'Other';
+const seasonOfDate=d=>{const y=+d.slice(0,4);return +d.slice(5,7)>=7?y:y-1};
+const FIX=FIXTURES.map(m=>({...m,season:seasonOfDate(m.d)}));
+const resOf=m=>m.gf>m.ga?'W':m.gf<m.ga?'L':'D';
+const ordinal=n=>n+(['th','st','nd','rd'][(n%100>>3^1&&n%10<4)?n%10:0]||'th');
+const monthLabel=d=>new Date(d+'T12:00').toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+const matchday=m=>(m.c===11||(m.c===637&&m.r!=null&&m.r<8))&&m.r!=null?`Matchday ${m.r+1}`:'';
+function matchRow(m){
+  const dt=new Date(m.d+'T12:00'),home=m.h?'Lille OSC':m.o,away=m.h?m.o:'Lille OSC';
+  const sh=m.p?(m.h?m.gf:m.ga):'',sa=m.p?(m.h?m.ga:m.gf):'';
+  const venue=m.n?'Neutral':m.h?'Home':'Away',md=matchday(m);
+  return `<div class="mrow"><div class="md"><b>${dt.getDate()}</b><span>${dt.toLocaleDateString('en-GB',{weekday:'short'})}</span></div>
+  <div class="mc"><b>${esc(compName(m.c))}</b><span>${venue}${md?' · '+md:''}</span></div>
+  <div class="mt"><div class="${m.h?'us':''}">${esc(home)}</div><div class="${m.h?'':'us'}">${esc(away)}</div></div>
+  <div class="ms"><div>${sh}</div><div>${sa}</div></div>
+  <div class="mb">${m.p?`<i class="r${resOf(m)}">${resOf(m)}</i>`:`<span>${m.t||''}</span>`}</div></div>`;
+}
+function standingsTable(cid,limit){
+  const rows=STANDINGS[cid];if(!rows)return '';
+  const zone=r=>cid!==637?'':r.pos<=8?'z1':r.pos<=24?'z2':'z3';
+  let list=rows;
+  if(limit){const us=rows.find(r=>r.uid===858)?.pos||1;
+    list=rows.filter(r=>r.pos<=limit||Math.abs(r.pos-us)<=1);}
+  const form=FIX.filter(m=>m.c===cid&&m.p&&m.season===LAST).slice(-5).map(m=>`<i class="r${resOf(m)}">${resOf(m)}</i>`).join('');
+  let prev=0,html='';
+  for(const r of list){
+    if(prev&&r.pos>prev+1)html+=`<tr class="gap"><td colspan="11">···</td></tr>`;
+    prev=r.pos;
+    html+=`<tr class="${r.uid===858?'me':''} ${zone(r)}"><td>${r.pos}</td><td class="cl">${esc(r.club)}</td><td>${r.p}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td>${r.gf}</td><td>${r.ga}</td><td>${r.gf-r.ga>0?'+':''}${r.gf-r.ga}</td><td class="pts">${r.pts}</td><td class="fm">${r.uid===858?form:''}</td></tr>`;
+  }
+  return `<div class="tw"><table class="stand"><thead><tr><th>#</th><th class="cl">Club</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>GD</th><th>Pts</th><th>Last five</th></tr></thead><tbody>${html}</tbody></table></div>`;
+}
+function competitionsPage(){
+  const seasons=[...new Set(FIX.map(m=>m.season))].sort((a,b)=>b-a);
+  const y=seasons.includes(ui.season)?ui.season:seasons[0];
+  const inSeason=FIX.filter(m=>m.season===y);
+  const comps=COMP_ORDER.filter(c=>inSeason.some(m=>m.c===c));
+  const tab=ui.cTab==='all'||comps.includes(+ui.cTab)?ui.cTab:'all';
+  const hasTable=tab!=='all'&&STANDINGS[tab]&&y===LAST;
+  const views=hasTable?['table','results','upcoming']:['results','upcoming'];
+  const view=views.includes(ui.cView)?ui.cView:views[0];
+  const list=inSeason.filter(m=>(tab==='all'||m.c===+tab)&&(view==='results'?m.p:!m.p)).sort((a,b)=>(a.d+a.t<b.d+b.t?-1:1)*(view==='results'?-1:1));
+  const shown=list.slice(0,ui.cShown);
+  let body='';
+  if(view==='table')body=`<h3 class="subh">${label(y)} ${esc(compName(+tab))} standings</h3>${standingsTable(+tab)}${+tab===637?'<p class="note"><i class="zk z1"></i> top 8 straight to the last 16 &nbsp; <i class="zk z2"></i> play-off places</p>':''}`;
+  else if(!shown.length)body=`<p class="note">${view==='results'?'No results yet.':'Nothing left to play.'}</p>`;
+  else{let cur='';body=shown.map(m=>{const ml=monthLabel(m.d);const h=ml!==cur?`<h3 class="mh">${ml}</h3>`:'';cur=ml;return h+matchRow(m)}).join('')+(list.length>shown.length?`<button class="more" data-more>Show more (${list.length-shown.length} left)</button>`:'');}
+  return `<div class="bar"><h2 class="cond">Competitions</h2><select id="season">${seasons.map(v=>`<option value="${v}" ${v===y?'selected':''}>${label(v)}${v===LAST?' · now':''}</option>`).join('')}</select></div>
+  <div class="ctabs">${[['all','All matches'],...comps.map(c=>[c,compName(c)])].map(([k,t])=>`<button data-ctab="${k}" class="${String(k)===String(tab)?'on':''}">${esc(t)}</button>`).join('')}</div>
+  <div class="seg">${views.map(v=>`<button data-cview="${v}" class="${v===view?'on':''}">${nice(v)}</button>`).join('')}</div>${body}
+  <p class="note">First-team matches only. Standings are the current season's table from the save.</p>`;
+}
+function headline(){
+  const L=STANDINGS[11]||[],me=L.find(r=>r.uid===858),cl=(STANDINGS[637]||[]).find(r=>r.uid===858);
+  const last=FIX.filter(m=>m.p&&m.c!==131).slice(-1)[0];
+  const sc=PLAYERS.filter(p=>p.team===0).map(p=>[p.name,p.seasons.filter(x=>x.year===LAST).reduce((n,x)=>n+x.goals,0)]).sort((a,b)=>b[1]-a[1])[0];
+  const surname=n=>n.split(' ').slice(-1)[0].toUpperCase();
+  const pool=[
+    ['DEZSO STILL REFUSING TO SIGN ANYONE OVER 28, CONFIRM SOURCES','Lille\'s manager has reportedly turned down "several" 29-year-olds this week alone. One was left waiting in reception.'],
+    ['"IT\'S A 4-3-3" SAYS DEZSO, ONCE AGAIN','Asked about alternatives, the manager is understood to have looked at the whiteboard, then at the reporter, then at the whiteboard.'],
+    ['LOCAL MANAGER, 38, SAYS HE "JUST LIKES WINNING CUPS"','Dezso\'s trophy cabinet now needs a second room, with Coupe de France number three safely inside.'],
+    ['DECATHLON ARENA: BIGGEST WORRY IS THE TEA URN','Behind a strong season at Lille, the club shop has run out of scarves again.']
+  ];
+  if(me){
+    const gap=L[0].pts-me.pts;
+    pool.push(me.pos===1?['LILLE TOP OF LIGUE 1: "WE ARE NOT LOOKING AT THE TABLE," SAYS MAN LOOKING AT TABLE',`${me.pts} points from ${me.p}. Rivals are described as "nervous", which is not a thing rivals have said.`]
+      :[`LILLE ${ordinal(me.pos).toUpperCase()} IN LIGUE 1, ${gap} POINT${gap===1?'':'S'} BEHIND THE LEADERS`,`Dezso insists the gap is "a rounding error". The league table disagrees, politely.`]);
+  }
+  if(cl)pool.push([`EUROPE SITS UP: LILLE ${ordinal(cl.pos).toUpperCase()} IN THE CHAMPIONS LEAGUE TABLE`,`${cl.pts} points after ${cl.p}. A man in Nyon is said to have "noted it".`]);
+  if(sc&&sc[1]>0)pool.push([`${surname(sc[0])} CAN'T STOP SCORING (${sc[1]} AND COUNTING)`,`Teammates have asked him to leave a few for the rest. He has declined, in writing.`]);
+  if(last){const r=resOf(last),opp=last.o.toUpperCase(),s=`${last.gf}-${last.ga}`;
+    pool.push(r==='W'?[`DEZSO'S LILLE SEE OFF ${opp}, ${s}`,'The manager called the performance "fine", which in Dezso is a standing ovation.']
+      :r==='D'?[`LILLE AND ${opp} CANCEL EACH OTHER OUT, ${s}`,'Both benches claimed a moral victory. Neither could name the moral.']
+      :[`${opp} STUN LILLE, ${s}`,'Dezso has asked for "a quiet word with the lads" and a larger whiteboard.']);}
+  const seed=(last?+last.d.replace(/-/g,''):0)+ui.hl;
+  return pool[seed%pool.length];
+}
+function overviewPage(){
+  const last=FIX.filter(m=>m.p&&m.c!==131).slice(-1)[0],next=FIX.find(m=>!m.p&&m.season===LAST&&m.c!==131&&m.d>=(last?.d||''));
+  const [hl,sub]=headline();
+  const card=(t,m)=>m?`<div class="ovc"><h3>${t}</h3>${matchRow(m)}</div>`:'';
+  return `<div class="paper"><div class="pmast">The Lille Gazette</div><div class="pdate">Fiction, loosely based on real results</div>
+  <h2 class="phl">${esc(hl)}</h2><p class="psub">${esc(sub)}</p><button class="pbtn" data-hl>Another headline ↻</button></div>
+  <div class="ovg">${card('Latest result',last)}${card('Next up',next)}</div>
+  <div class="ovg"><div><h3 class="subh">Ligue 1 · ${label(LAST)}</h3>${standingsTable(11)}</div>
+  <div><h3 class="subh">Champions League</h3>${standingsTable(637,6)}<p class="note"><a class="back" href="#competitions" data-go="637">Full table →</a></p></div></div>`;
+}
+
+const NAV=[['Overview','#overview'],['Squad','#squad'],['Competitions','#competitions'],['Tactics','#tactics'],['Manager','#manager'],['Transfers'],['Records'],['History']];
 function renderNav(route){document.getElementById('nav').innerHTML=NAV.map(([n,h])=>h?`<a href="${h}" class="${route===n.toLowerCase()?'on':''}">${n}</a>`:`<a class="off">${n}</a>`).join('')+'<a href="classic.html" style="margin-left:auto;color:#98a3c2;font-size:15px">Classic view</a>'}
 function render(){
   const m=location.hash.match(/^#player\/(\d+)/),p=m&&PLAYERS.find(x=>x.id==m[1]);
   const h=location.hash,card=h.startsWith('#card/');
-  if(h==='#tactics'||h==='#manager'||h==='#squad'||h==='')ui.list=h||'#squad';
-  const route=card?(ui.list||'#squad'):h;
-  const mgr=route==='#manager',tac=route==='#tactics';
-  renderNav(mgr?'manager':tac?'tactics':'squad');syncCard();
-  document.getElementById('app').innerHTML=mgr?managerPage():tac?tacticsPage():p?playerPage(p):squadPage();
-  document.title=(mgr?'Manager':tac?'Tactics':p?p.name:'Our squad')+' · Lille OSC';
-  if(!p&&!mgr&&!tac&&ui.focus){const q=document.getElementById('q');q.focus();q.setSelectionRange(q.value.length,q.value.length)}
+  const LISTS=['#tactics','#manager','#squad','#competitions','#overview'];
+  if(LISTS.includes(h)||h==='')ui.list=h||'#overview';
+  const route=card?(ui.list||'#overview'):(h===''?'#overview':h);
+  const mgr=route==='#manager',tac=route==='#tactics',cmp=route==='#competitions',ovw=route==='#overview';
+  renderNav(mgr?'manager':tac?'tactics':cmp?'competitions':ovw?'overview':'squad');syncCard();
+  document.getElementById('app').innerHTML=mgr?managerPage():tac?tacticsPage():cmp?competitionsPage():ovw?overviewPage():p?playerPage(p):squadPage();
+  document.title=(mgr?'Manager':tac?'Tactics':cmp?'Competitions':ovw?'Overview':p?p.name:'Our squad')+' · Lille OSC';
+  if(!p&&!mgr&&!tac&&!cmp&&!ovw&&ui.focus){const q=document.getElementById('q');q.focus();q.setSelectionRange(q.value.length,q.value.length)}
 }
 document.addEventListener('click',e=>{
+  const ct=e.target.closest('[data-ctab]'),cv=e.target.closest('[data-cview]'),mo=e.target.closest('[data-more]'),hb=e.target.closest('[data-hl]'),go=e.target.closest('[data-go]');
+  if(ct){ui.cTab=ct.dataset.ctab;ui.cShown=30;render();return}
+  if(cv){ui.cView=cv.dataset.cview;ui.cShown=30;render();return}
+  if(mo){ui.cShown+=30;render();return}
+  if(hb){ui.hl++;render();return}
+  if(go){ui.cTab=go.dataset.go;ui.cView='table'}
   const ab=e.target.closest('button[data-ag]');
   if(ab){document.querySelectorAll('.atabs button,.ag').forEach(x=>x.classList.toggle('on',(x.dataset.ag||x.dataset.g)===ab.dataset.ag));return}
   const r=e.target.closest('tr[data-id]'),h=e.target.closest('th[data-k]');
